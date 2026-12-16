@@ -1,0 +1,934 @@
+
+        /* =========================================================
+        IAIR — EXPLORE AI COURSES STYLES
+        Font: Inter | Primary Blue: #166BFF | Heading: #101828
+        Paragraph: #667085 | Border: #E8EDF4
+        ========================================================= */
+
+        :root {
+            --ec-blue: #166BFF;
+            --ec-blue-light: #EAF2FF;
+            --ec-heading: #101828;
+            --ec-para: #667085;
+            --ec-border: #E8EDF4;
+            --ec-bg: #F7F9FC;
+            --ec-radius: 16px;
+            --ec-shadow: 0 2px 10px rgba(16, 24, 40, 0.05);
+            --ec-shadow-hover: 0 10px 24px rgba(16, 24, 40, 0.10);
+        }
+
+        .explore-courses {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--ec-bg);
+            color: var(--ec-heading);
+            padding: 15px 0 64px;
+        }
+
+            .explore-courses *,
+            .explore-courses *::before,
+            .explore-courses *::after {
+                box-sizing: border-box;
+            }
+
+            .explore-courses button {
+                font-family: inherit;
+            }
+
+        .ec-container {
+            max-width: 1360px;
+            padding-left: 32px;
+            padding-right: 32px;
+            margin: 0 auto;
+        }
+
+        /* ===================== TOP BAR ===================== */
+        .ec-topbar {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .ec-heading {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            color: var(--ec-heading);
+            margin: 0 0 8px;
+        }
+
+        .ec-accent {
+            color: var(--ec-blue);
+        }
+
+        .ec-subheading {
+            font-size: 14px;
+            color: var(--ec-para);
+            line-height: 1.5;
+            margin: 0;
+            max-width: 480px;
+        }
+
+        .ec-topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .ec-search-box {
+            position: relative;
+        }
+
+        .ec-search-input {
+            width: 300px;
+            max-width: 100%;
+            padding: 11px 40px 11px 16px;
+            border: 1px solid var(--ec-border);
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-family: inherit;
+            color: var(--ec-heading);
+            background: #fff;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+            .ec-search-input::placeholder {
+                color: #98A2B3;
+            }
+
+            .ec-search-input:focus {
+                border-color: var(--ec-blue);
+            }
+
+        .ec-search-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #98A2B3;
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .ec-sort {
+            position: relative;
+        }
+
+        .ec-sort-btn,
+        .ec-per-page-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 11px 16px;
+            border: 1px solid var(--ec-border);
+            border-radius: 10px;
+            background: #fff;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--ec-heading);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: border-color 0.2s ease;
+        }
+
+            .ec-sort-btn:hover,
+            .ec-per-page-btn:hover {
+                border-color: #C9D6E8;
+            }
+
+            .ec-sort-btn span,
+            .ec-per-page-btn span {
+                font-weight: 700;
+            }
+
+        .ec-sort-menu,
+        .ec-per-page-menu {
+            border: 1px solid var(--ec-border);
+            border-radius: 10px;
+            box-shadow: var(--ec-shadow-hover);
+            padding: 6px;
+            min-width: 190px;
+        }
+
+        .ec-sort-option,
+        .ec-per-page-option {
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--ec-heading);
+        }
+
+            .ec-sort-option.active,
+            .ec-per-page-option.active,
+            .ec-sort-option:active,
+            .ec-per-page-option:active {
+                background: var(--ec-blue-light);
+                color: var(--ec-blue);
+                font-weight: 600;
+            }
+
+        /* ===================== BODY LAYOUT ===================== */
+        .ec-body {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        .ec-sidebar {
+            flex: 0 0 264px;
+            width: 264px;
+        }
+
+        .ec-main {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        /* ===================== FILTER CARD ===================== */
+        .ec-filter-card {
+            background: #fff;
+            border: 1px solid var(--ec-border);
+            border-radius: var(--ec-radius);
+            box-shadow: var(--ec-shadow);
+            padding: 18px;
+            position: sticky;
+            top: 16px;
+        }
+
+        .ec-filter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .ec-filter-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ec-heading);
+            margin: 0;
+        }
+
+        .ec-clear-all {
+            border: none;
+            background: none;
+            color: var(--ec-blue);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 0;
+            cursor: pointer;
+        }
+
+            .ec-clear-all:hover {
+                text-decoration: underline;
+            }
+
+        .ec-accordion {
+            border-top: 1px solid var(--ec-border);
+            padding: 12px 0;
+        }
+
+            .ec-accordion:first-of-type {
+                border-top: none;
+                padding-top: 0;
+            }
+
+        .ec-accordion-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: none;
+            border: none;
+            padding: 4px 0;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--ec-heading);
+            cursor: pointer;
+        }
+
+            .ec-accordion-toggle span {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+        .ec-accordion-icon {
+            font-size: 14px;
+            color: var(--ec-para);
+        }
+
+        .ec-chevron {
+            font-size: 12px;
+            color: var(--ec-para);
+            transition: transform 0.25s ease;
+        }
+
+        .ec-accordion.collapsed .ec-chevron {
+            transform: rotate(180deg);
+        }
+
+        .ec-accordion-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 12px;
+            max-height: 600px;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.2s ease;
+            opacity: 1;
+        }
+
+        .ec-accordion.collapsed .ec-accordion-panel {
+            max-height: 0;
+            padding-top: 0;
+            opacity: 0;
+        }
+
+        /* ===================== CHECKBOXES ===================== */
+        .ec-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--ec-heading);
+            font-weight: 500;
+            user-select: none;
+        }
+
+            .ec-checkbox input {
+                position: absolute;
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+
+        .ec-checkbox-box {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            border: 1.5px solid #D0D5DD;
+            flex-shrink: 0;
+            position: relative;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .ec-checkbox input:checked ~ .ec-checkbox-box {
+            background: var(--ec-blue);
+            border-color: var(--ec-blue);
+        }
+
+            .ec-checkbox input:checked ~ .ec-checkbox-box::after {
+                content: '';
+                position: absolute;
+                left: 4.5px;
+                top: 1.5px;
+                width: 4px;
+                height: 8px;
+                border: solid #fff;
+                border-width: 0 2px 2px 0;
+                transform: rotate(45deg);
+            }
+
+        .ec-checkbox:hover .ec-checkbox-box {
+            border-color: var(--ec-blue);
+        }
+
+        .ec-checkbox-label {
+            line-height: 1.3;
+        }
+
+        /* ===================== CATEGORY TABS ===================== */
+        .ec-tabs {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .ec-tab {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--ec-border);
+            background: #fff;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--ec-heading);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+            .ec-tab:hover {
+                border-color: #C9D6E8;
+            }
+
+            .ec-tab.active {
+                background: var(--ec-blue-light);
+                border-color: var(--ec-blue);
+                color: var(--ec-blue);
+            }
+
+        /* ===================== RESULTS COUNT ===================== */
+        .ec-results-count {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--ec-heading);
+            margin-bottom: 16px;
+        }
+
+        /* ===================== COURSE GRID / CARDS ===================== */
+        .ec-course-grid {
+            margin-bottom: 8px;
+        }
+
+        .ec-card {
+            background: #fff;
+            border: 1px solid var(--ec-border);
+            border-radius: var(--ec-radius);
+            box-shadow: var(--ec-shadow);
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+            .ec-card:hover {
+                transform: translateY(-5px);
+                box-shadow: var(--ec-shadow-hover);
+                border-color: #C9D6E8;
+            }
+
+        .ec-card-image {
+            position: relative;
+            aspect-ratio: 1.9 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .ec-card-glyph {
+            font-size: 56px;
+            color: rgba(255, 255, 255, 0.85);
+            display: none;
+        }
+
+        .ec-wishlist {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ec-heading);
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.2s ease, color 0.2s ease;
+            z-index: 2;
+        }
+
+            .ec-wishlist:hover {
+                transform: scale(1.1);
+            }
+
+            .ec-wishlist.active {
+                color: #E5484D;
+            }
+
+                .ec-wishlist.active i::before {
+                    content: "\f415"; /* bi-heart-fill */
+                }
+
+        .ec-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 5px 10px;
+            border-radius: 7px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.92);
+            z-index: 2;
+        }
+
+        .ec-card-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .ec-card-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--ec-heading);
+            line-height: 1.35;
+            margin: 0 0 8px;
+        }
+
+        .ec-card-desc {
+            font-size: 11.5px;
+            color: var(--ec-para);
+            line-height: 1.5;
+            margin: 0 0 14px;
+            flex: 1;
+        }
+
+        .ec-card-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--ec-para);
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--ec-border);
+        }
+
+            .ec-card-meta span {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+
+            .ec-card-meta i {
+                font-size: 12.5px;
+            }
+
+        .ec-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .ec-card-price {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--ec-heading);
+        }
+
+        .ec-view-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 4px;
+            border: none;
+            border-radius: 9px;
+            background: var(--ec-blue);
+            color: #fff;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            white-space: nowrap;
+        }
+
+            .ec-view-btn:hover {
+                background: #0F58D6;
+                transform: translateY(-1px);
+            }
+
+        /* Category badge / image gradient colour variants */
+        /* .ec-card[data-stream="foundation"] .ec-card-image { background: linear-gradient(135deg, #0B1E3D, #163D77); } */
+
+        .ec-card[data-stream="foundation"] .ec-card-image {
+            background: url("/SAFAL/img/business-management.png") center center/cover no-repeat;
+        }
+
+
+
+        /*
+
+         .ec-card[data-stream="healthcare"] .ec-card-image {
+             background: url("/safal/img/fintech\ \(2\).png") center center/cover no-repeat;
+         }
+
+         .ec-card[data-stream="business"] .ec-card-image {
+             background: url("/SAFAL/img/coomerece-accounting.png") center center/cover no-repeat;
+         }
+
+         .ec-card[data-stream="engineering"] .ec-card-image {
+             background: url("/SAFAL/img/engineering.png") center center/cover no-repeat;
+         }
+
+         .ec-card[data-stream="finance"] .ec-card-image {
+             background: url("/SAFAL/img/agrivultural-imgg.png") center center/cover no-repeat;
+         }
+
+         .ec-card[data-stream="agriculture"] .ec-card-image {
+             background: url("/SAFAL/img/helathcare.png") center center/cover no-repeat;
+         }
+
+
+         .ec-card[data-stream="law"] .ec-card-image {
+             background: url("/SAFAL/img/educationlearning.png") center center/cover no-repeat;
+         }
+
+
+
+         .ec-card[data-stream="education"] .ec-card-image {
+             background: url("/SAFAL/img/Governance-Public-Policy.png") center center/cover no-repeat;
+         }
+
+
+
+         .ec-card[data-stream="design"] .ec-card-image {
+             background: url("/SAFAL/img/media.png") center center/cover no-repeat;
+         }
+
+
+         .ec-card[data-stream="journalism"] .ec-card-image {
+             background: url("/SAFAL/img/media.png") center center/cover no-repeat;
+         }
+
+
+         .ec-card[data-stream="hospitality"] .ec-card-image {
+             background: url("/SAFAL/img/hospitalties.png") center center/cover no-repeat;
+         }
+
+
+         .ec-card[data-stream="biotech"] .ec-card-image {
+             background: url("/SAFAL/img/AI%20for%20Scientific%20Research.png") center center/cover no-repeat;
+         }
+
+    */
+
+
+        /* ===================== COURSE IMAGE MAPPING ===================== */
+
+        .ec-card[data-stream="business"] .ec-card-image {
+            background: url("/SAFAL/img/business-management.png") center center/cover no-repeat;
+        }
+
+        .ec-card[data-stream="finance"] .ec-card-image {
+            background: url("/safal/img/fintech (2).png") center center/cover no-repeat;
+        }
+
+        .ec-card[data-stream="commerce"] .ec-card-image {
+            background: url("/SAFAL/img/coomerece-accounting.png") center center/cover no-repeat;
+        }
+
+        .ec-card[data-stream="engineering"] .ec-card-image {
+            background: url("/SAFAL/img/engineering.png") center center/cover no-repeat;
+        }
+
+        .ec-card[data-stream="agriculture"] .ec-card-image {
+            background: url("/SAFAL/img/agrivultural-imgg.png") center center/cover no-repeat;
+        }
+
+        .ec-card[data-stream="healthcare"] .ec-card-image {
+            background: url("/SAFAL/img/helathcare.png") center center/cover no-repeat;
+        }
+
+        .ec-card[data-stream="education"] .ec-card-image {
+            background: url("/SAFAL/img/educationlearning.png") center center/cover no-repeat;
+        }
+
+        .ec-card[data-stream="law"] .ec-card-image {
+            background: url("/SAFAL/img/Governance-Public-Policy.png") center center/cover no-repeat;
+        }
+
+        .ec-card[data-stream="journalism"] .ec-card-image {
+            background: url("/SAFAL/img/media.png") center center/cover no-repeat;
+        }
+
+        .ec-card[data-stream="hospitality"] .ec-card-image {
+            background: url("/SAFAL/img/hospitalties.png") center center/cover no-repeat;
+        }
+
+        .ec-card[data-stream="science"] .ec-card-image {
+            background: url("/SAFAL/img/AI%20for%20Scientific%20Research.png") center center/cover no-repeat;
+        }
+
+        .ec-badge[data-stream="foundation"] {
+            color: #166BFF;
+        }
+
+        .ec-badge[data-stream="healthcare"] {
+            color: #7C3AED;
+        }
+
+        .ec-badge[data-stream="business"] {
+            color: #17A34A;
+        }
+
+        .ec-badge[data-stream="engineering"] {
+            color: #C2680B;
+        }
+
+        .ec-badge[data-stream="finance"] {
+            color: #0C7792;
+        }
+
+        .ec-badge[data-stream="agriculture"] {
+            color: #4CA30D;
+        }
+
+        .ec-badge[data-stream="law"] {
+            color: #9A3412;
+        }
+
+        .ec-badge[data-stream="education"] {
+            color: #3730A3;
+        }
+
+        .ec-badge[data-stream="design"] {
+            color: #C11574;
+        }
+
+        .ec-badge[data-stream="journalism"] {
+            color: #155EEF;
+        }
+
+        .ec-badge[data-stream="hospitality"] {
+            color: #B54708;
+        }
+
+        .ec-badge[data-stream="biotech"] {
+            color: #067647;
+        }
+
+        /* ===================== EMPTY STATE ===================== */
+        .ec-empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--ec-para);
+        }
+
+            .ec-empty-state i {
+                font-size: 32px;
+                color: #C9D6E8;
+                margin-bottom: 12px;
+                display: inline-block;
+            }
+
+            .ec-empty-state p {
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--ec-heading);
+                margin-bottom: 14px;
+            }
+
+        .ec-empty-reset {
+            border: 1px solid var(--ec-blue);
+            background: #fff;
+            color: var(--ec-blue);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+            .ec-empty-reset:hover {
+                background: var(--ec-blue-light);
+            }
+
+        /* ===================== BOTTOM BAR ===================== */
+        .ec-bottom-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .ec-pagination {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .ec-page-btn {
+            min-width: 34px;
+            height: 34px;
+            padding: 0 8px;
+            border-radius: 9px;
+            border: 1px solid var(--ec-border);
+            background: #fff;
+            color: var(--ec-heading);
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+            .ec-page-btn:hover:not(:disabled):not(.active) {
+                border-color: #C9D6E8;
+                background: var(--ec-bg);
+            }
+
+            .ec-page-btn.active {
+                background: var(--ec-blue);
+                border-color: var(--ec-blue);
+                color: #fff;
+            }
+
+            .ec-page-btn:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+            }
+
+        .ec-page-ellipsis {
+            min-width: 20px;
+            text-align: center;
+            color: var(--ec-para);
+            font-size: 13px;
+        }
+
+        .ec-per-page {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .ec-per-page-label {
+            font-size: 13px;
+            color: var(--ec-para);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .ec-per-page-btn {
+            padding: 8px 14px;
+        }
+
+        /* =========================================================
+        RESPONSIVE
+        ========================================================= */
+
+        /* Laptop */
+        @media (max-width: 1199.98px) {
+            .ec-sidebar {
+                flex: 0 0 240px;
+                width: 240px;
+            }
+        }
+
+        /* Tablet */
+        @media (max-width: 991.98px) {
+            .ec-container {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .ec-heading {
+                font-size: 26px;
+            }
+
+            .ec-body {
+                flex-direction: column;
+            }
+
+            .ec-sidebar {
+                width: 100%;
+                flex: 1 1 auto;
+            }
+
+            .ec-filter-card {
+                position: static;
+            }
+
+            .ec-topbar-actions {
+                width: 100%;
+            }
+
+            .ec-search-box {
+                flex: 1 1 auto;
+            }
+
+            .ec-search-input {
+                width: 100%;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 575.98px) {
+            .explore-courses {
+                padding: 28px 0 44px;
+            }
+
+            .ec-heading {
+                font-size: 22px;
+            }
+
+            .ec-topbar-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .ec-sort,
+            .ec-search-box {
+                width: 100%;
+            }
+
+            .ec-sort-btn {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .ec-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 4px;
+                -webkit-overflow-scrolling: touch;
+            }
+
+                .ec-tabs::-webkit-scrollbar {
+                    display: none;
+                }
+
+            .ec-bottom-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .ec-card {
+                width: 100% !important;
+                ;
+            }
+        }
+
+
+
+        /* sidebar fixed  */
+        .ec-sidebar {
+            position: sticky;
+            top: 100px;
+            align-self: flex-start;
+            /* height: calc(100vh - 120px); */
+            z-index: 10;
+        }
+
+        .ec-filter-card {
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+        }

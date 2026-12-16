@@ -1,0 +1,95 @@
+/* Student registration only: retain SAFAL artwork without height-driven zoom. */
+.student-registration .registration-wrapper {
+    background-color: #e2f2fa;
+    background-size: 125% auto;
+    background-position: left top;
+    background-repeat: no-repeat;
+    /* Let the form determine the section height, including payment messages. */
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: auto;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 52vw;
+    display: flex;
+    align-items: stretch;
+}
+.student-registration .registration-left {
+    box-sizing: border-box;
+    flex: 1 1 57%;
+    width: 57%;
+    min-width: 0;
+}
+.student-registration .registration-right {
+    box-sizing: border-box;
+    position: relative;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible;
+    flex: 0 0 43%;
+    width: 43%;
+    min-width: 0;
+    padding: 20px clamp(20px, 2.5vw, 40px);
+    align-items: flex-start;
+}
+.student-registration .register-container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible;
+    margin: 0;
+    padding: 16px clamp(20px, 2.6vw, 40px) 28px;
+}
+.student-registration .register-top { margin-bottom: 24px; }
+.student-registration .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+.student-registration .form-group { min-width: 0; margin-bottom: 13px; }
+.student-registration .input-box,
+.student-registration .input-box input,
+.student-registration .input-box select,
+.student-registration .coupon-right,
+.student-registration .coupon-right input { min-width: 0; }
+.student-registration .coupon-right { flex: 1 1 0; }
+.student-registration .coupon-box { gap: 10px; }
+.student-registration .coupon-title { white-space: normal; flex: 0 1 auto; }
+.student-registration #captchaMsg:empty,
+.student-registration #spnCouponMsg:empty { display: none; }
+.student-registration #regForm > p { margin: 8px 0; }
+.student-registration .register-action { margin-top: 12px; }
+/* Keep the submit area and security message in the natural document flow. */
+.student-registration #regForm {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+    .student-registration .registration-left { flex-basis: 52%; width: 52%; }
+    .student-registration .registration-right { flex-basis: 48%; width: 48%; padding: 16px; }
+    .student-registration .register-container { padding: 18px; }
+    .student-registration .registration-wrapper { background-size: 112% auto; }
+}
+@media (max-width: 900px) {
+    .student-registration .registration-wrapper {
+        aspect-ratio: auto;
+        min-height: 0;
+        background-image: none;
+        display: block;
+    }
+    .student-registration .registration-left { display: none; }
+    .student-registration .registration-right { width: 100%; padding: 16px !important; }
+    .student-registration .register-container { max-width: 640px !important; margin: 0 auto; }
+}
+@media (max-width: 480px) {
+    .student-registration .registration-right { padding: 8px !important; }
+    .student-registration .register-container { padding: 16px; }
+    .student-registration .form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .student-registration .coupon-box { flex-wrap: wrap; }
+    .student-registration .coupon-right { flex-basis: 100%; }
+    .student-registration .captcha-wrap { flex-wrap: wrap; }
+    .student-registration .captcha-input { flex-basis: 100%; }
+}

@@ -1,0 +1,228 @@
+/* =========================
+   FOOTER
+========================= */
+
+.custom-footer {
+    width: 100%;
+    padding: 0px;
+    background: #f5f8fd;
+}
+
+/* =========================
+   WRAPPER
+========================= */
+
+.footer-wrapper {
+    width: 100%;
+
+    background: linear-gradient(90deg,
+            #03206f 0%,
+            #0636a0 100%);
+
+    border-radius: 0px;
+
+    padding: 22px 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    flex-wrap: wrap;
+}
+
+/* =========================
+   LEFT
+========================= */
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* LOGO */
+
+.footer-logo {
+    width:80px;
+    height:60px;
+
+    flex-shrink: 0;
+}
+
+.footer-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* TEXT */
+
+.footer-text h3 {
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 600;
+
+    color: #ffffff;
+
+    margin-bottom: 3px;
+}
+
+.footer-text p {
+    font-size: 10px;
+    line-height: 1.6;
+
+    color: #dbe7ff;
+}
+
+.footer-text span {
+    color: #3ddc67;
+    font-weight: 600;
+}
+
+/* =========================
+   RIGHT
+========================= */
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    flex-wrap: wrap;
+}
+
+/* CONTACT */
+
+.footer-contact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* ICON */
+
+.footer-icon {
+    width: 34px;
+    height: 34px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+
+    color: #ffffff;
+}
+
+/* =========================
+   SOCIAL
+========================= */
+
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    font-size: 16px;
+
+    transition: .3s ease;
+}
+
+.footer-social a:hover {
+    background: #ffffff;
+    color: #0636a0;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media(max-width:1100px) {
+
+    .footer-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-right {
+        width: 100%;
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px) {
+
+    .custom-footer {
+        padding: 15px;
+    }
+
+    .footer-wrapper {
+        padding: 24px 20px;
+        border-radius: 18px;
+    }
+
+    .footer-left {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-text h3 {
+        font-size: 17px;
+    }
+
+    .footer-text p {
+        font-size: 14px;
+    }
+
+    .footer-right {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .footer-contact {
+        font-size: 14px;
+    }
+
+    .footer-social {
+        margin-top: 8px;
+    }
+
+        .footer-right {
+            display: flex;
+            align-items: flex-start!IMPORTANT;
+            gap: 24px;
+        }
+
+}

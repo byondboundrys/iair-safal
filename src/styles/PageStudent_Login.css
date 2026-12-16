@@ -1,0 +1,2148 @@
+
+        /* ==========================================
+   VALIDATION ERROR
+========================================== */
+
+        .validation-error {
+            display: none;
+            color: #dc2626;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 6px;
+            line-height: 18px;
+        }
+
+            .validation-error.show {
+                display: block;
+            }
+
+
+        /* ==========================================
+   MOBILE ERROR
+========================================== */
+
+        .phone-input.input-error {
+            border: 1.5px solid #dc2626 !important;
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.08) !important;
+        }
+
+
+        /* ==========================================
+   MOBILE SUCCESS
+========================================== */
+
+        .phone-input.input-success {
+            border: 1.5px solid #16a34a !important;
+            box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.08) !important;
+        }
+
+
+        /* ==========================================
+   OTP ERROR
+========================================== */
+
+        .otp-inputs.otp-error input {
+            border-color: #dc2626 !important;
+            color: #dc2626 !important;
+            box-shadow: none !important;
+        }
+
+
+        /* ==========================================
+   OTP SUCCESS
+========================================== */
+
+        .otp-inputs.otp-success input {
+            border-color: #16a34a !important;
+            color: #16a34a !important;
+        }
+
+
+        /* ==========================================
+   VERIFY ERROR
+========================================== */
+
+        .verify-error {
+            text-align: center;
+            margin-top: 8px;
+        }
+
+
+        /* ==========================================
+   RESEND BUTTON
+========================================== */
+
+        #resendOtpBtn {
+            border: 0;
+            background: transparent;
+            color: #0863dc;
+            cursor: pointer;
+            font-size: 13px;
+            padding: 0;
+        }
+
+            #resendOtpBtn:disabled {
+                cursor: default;
+                opacity: 0.65;
+            }
+
+            #resendOtpBtn:not(:disabled) {
+                font-weight: 600;
+            }
+
+
+        /* ==========================================
+   VERIFY BUTTON DISABLED
+========================================== */
+
+        #verifyOtpBtn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+        /* Verify button error */
+        .otp-verify-error {
+            display: none;
+            text-align: center;
+            color: #dc2626;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: -8px;
+            margin-bottom: 15px;
+        }
+
+            .otp-verify-error.show {
+                display: block;
+            }
+
+
+        /* OTP error border */
+        .otp-inputs.otp-error input {
+            border: 1.5px solid #dc2626 !important;
+            color: #dc2626 !important;
+        }
+
+
+        /* OTP success border */
+        .otp-inputs.otp-success input {
+            border: 1.5px solid #16a34a !important;
+        }
+
+
+        /* Resend */
+        #resendOtp {
+            color: #0066ff;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+            #resendOtp.disabled {
+                pointer-events: none;
+                opacity: 0.5;
+            }
+
+        #resendTimer {
+            color: #0066ff;
+            font-weight: 600;
+        }
+                /* ==========================================
+           MOBILE VALIDATION
+        ========================================== */
+
+                .phone-input.input-error {
+                    border: 1.5px solid #dc2626 !important;
+                    box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.08);
+                }
+
+                .phone-input.input-success {
+                    border: 1.5px solid #16a34a !important;
+                    box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.08);
+                }
+
+                .field-error {
+                    display: none;
+                    margin-top: 6px;
+                    color: #dc2626;
+                    font-size: 13px;
+                    line-height: 18px;
+                }
+
+                    .field-error.show {
+                        display: block;
+                    }
+
+
+                /* ==========================================
+           OTP ERROR
+        ========================================== */
+
+                .otp-inputs.otp-error input {
+                    border-color: #dc2626 !important;
+                    color: #dc2626 !important;
+                    box-shadow: none !important;
+                }
+
+                .otp-inputs.otp-success input {
+                    border-color: #16a34a !important;
+                    color: #16a34a !important;
+                }
+
+                .otp-error-message {
+                    display: none;
+                    text-align: center;
+                    margin-top: -15px;
+                    margin-bottom: 20px;
+                    color: #dc2626;
+                    font-size: 13px;
+                    font-weight: 500;
+                }
+
+                    .otp-error-message.show {
+                        display: block;
+                    }
+
+                .otp-success-message {
+                    display: none;
+                    text-align: center;
+                    margin-top: -15px;
+                    margin-bottom: 20px;
+                    color: #16a34a;
+                    font-size: 13px;
+                    font-weight: 500;
+                }
+
+                    .otp-success-message.show {
+                        display: block;
+                    }
+
+                /* =========================================================
+                           ROOT
+                        ========================================================= */
+
+                :root {
+                    --blue: #075bbd;
+                    --blue-dark: #034b9e;
+                    --blue-light: #36b9ff;
+                    --primary: #0866f5;
+                    --text: #10235b;
+                    --muted: #566384;
+                    --border: #d5dfef;
+                    --white: #ffffff;
+                    --bg: #f6faff;
+                }
+
+
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+
+
+                html {
+                    scroll-behavior: smooth;
+                }
+
+
+                body {
+                    font-family: "Inter", sans-serif;
+                    background: var(--bg);
+                    color: var(--text);
+                    overflow-x: hidden;
+                }
+
+
+                button,
+                input {
+                    font-family: inherit;
+                }
+
+
+                /* =========================================================
+                           MAIN PAGE
+                        ========================================================= */
+
+                .login-page {
+                    min-height: 100vh;
+                    display: flex;
+                    flex-direction: column;
+                }
+
+
+                .login-main {
+                    flex: 1;
+                    min-height: calc(100vh - 64px);
+                    display: grid;
+                    grid-template-columns: 58% 42%;
+                    position: relative;
+                    overflow: hidden;
+                }
+
+
+                /* =========================================================
+                           LEFT SECTION
+                        ========================================================= */
+
+                .visual-section {
+                    position: relative;
+                    min-height: 500px;
+                    overflow: hidden;
+                    background: radial-gradient( circle at 78% 5%, rgba(65, 164, 255, .65) 0, rgba(65, 164, 255, .35) 13%, transparent 14% ), linear-gradient( 135deg, #064c9d 0%, #0869ca 45%, #0b75d9 100% );
+                    color: white;
+                }
+
+
+                    /* Decorative curves */
+
+                    .visual-section::before {
+                        content: "";
+                        position: absolute;
+                        width: 450px;
+                        height: 450px;
+                        border-radius: 50%;
+                        background: rgba(255,255,255,.06);
+                        top: -260px;
+                        right: -60px;
+                    }
+
+
+                    .visual-section::after {
+                        content: "";
+                        position: absolute;
+                        width: 500px;
+                        height: 500px;
+                        border-radius: 50%;
+                        background: rgba(255,255,255,.045);
+                        bottom: -350px;
+                        right: -100px;
+                    }
+
+
+                .visual-inner {
+                    width: min(100%, 850px);
+                    height: 100%;
+                    min-height: 500px;
+                    margin-left: auto;
+                    padding: 3px 45px;
+                    position: relative;
+                    z-index: 3;
+                }
+
+
+                /* =========================================================
+                           LOGO
+                        ========================================================= */
+
+                .brand {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 12px;
+                    color: white;
+                    text-decoration: none;
+                }
+
+
+                .brand-icon {
+                    width: 68px;
+                    height: 68px;
+                    border: 2px solid rgba(255,255,255,.85);
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 29px;
+                    position: relative;
+                    overflow: hidden;
+                }
+
+
+                    .brand-icon::before,
+                    .brand-icon::after {
+                        content: "";
+                        position: absolute;
+                        border: 1px solid rgba(255,255,255,.7);
+                        border-radius: 50%;
+                        width: 44px;
+                        height: 44px;
+                    }
+
+
+                    .brand-icon::after {
+                        transform: rotate(45deg);
+                    }
+
+
+                .brand-name {
+                    line-height: 1;
+                }
+
+
+                    .brand-name strong {
+                        display: block;
+                        font-size: 38px;
+                        letter-spacing: -2px;
+                        font-weight: 800;
+                    }
+
+
+                    .brand-name span {
+                        display: block;
+                        margin-top: 4px;
+                        font-size: 13px;
+                        font-weight: 500;
+                    }
+
+
+                .tagline {
+                    margin-top: 13px;
+                    font-size: 20px;
+                    font-weight: 400;
+                    letter-spacing: .2px;
+                }
+
+
+                    .tagline b {
+                        margin: 0 10px;
+                        opacity: .8;
+                    }
+
+
+                /* =========================================================
+                           HERO CONTENT
+                        ========================================================= */
+
+                .hero-content {
+                    margin-top: 48px;
+                    position: relative;
+                    z-index: 5;
+                }
+
+
+                .hero-title {
+                    max-width: 570px;
+                    font-size: clamp(35px, 4.2vw, 37px);
+                    line-height: 1.08;
+                    letter-spacing: -2.5px;
+                    font-weight: 800;
+                }
+
+
+                    .hero-title .highlight {
+                        color: #70d0ff;
+                    }
+
+
+                .hero-description {
+                    max-width: 520px;
+                    margin-top: 18px;
+                    font-size: 18px;
+                    line-height: 1.65;
+                    color: rgba(255,255,255,.94);
+                }
+
+
+                /* =========================================================
+                           FEATURES
+                        ========================================================= */
+
+                .feature-list {
+                    margin-top: 30px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 15px;
+                    position: relative;
+                    z-index: 6;
+                }
+
+
+                .feature {
+                    display: flex;
+                    align-items: center;
+                    gap: 18px;
+                }
+
+
+                .feature-icon {
+                    width: 52px;
+                    height: 52px;
+                    flex: 0 0 52px;
+                    border-radius: 50%;
+                    background: rgba(77,174,255,.42);
+                    border: 1px solid rgba(255,255,255,.12);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 21px;
+                    box-shadow: 0 8px 22px rgba(0,0,0,.08);
+                }
+
+
+                .feature-text {
+                    font-size: 16px;
+                    line-height: 1.35;
+                }
+
+
+                    .feature-text strong {
+                        display: block;
+                        font-weight: 500;
+                    }
+
+
+                    .feature-text span {
+                        display: block;
+                        opacity: .92;
+                    }
+
+
+                /* =========================================================
+                           STUDENT IMAGE
+                        ========================================================= */
+
+                .student-wrap {
+                    position: absolute;
+                    right: -15px;
+                    bottom: -8px;
+                    width: 480px;
+                    z-index: 4;
+                    pointer-events: none;
+                }
+
+
+                .student-image {
+                    width: 100%;
+                    display: block;
+                    object-fit: contain;
+                    object-position: bottom;
+                }
+
+
+                /*
+                        Put your transparent student cutout here:
+
+                        <img src="student.png">
+
+                        */
+
+
+                /* =========================================================
+                           HANDWRITTEN TEXT
+                        ========================================================= */
+
+                .hand-text {
+                    position: absolute;
+                    left: 48px;
+                    bottom: 30px;
+                    font-family: "Caveat", cursive;
+                    font-size: 30px;
+                    line-height: 1.05;
+                    color: #d7f1ff;
+                    transform: rotate(-4deg);
+                    z-index: 7;
+                }
+
+
+                    .hand-text::after {
+                        content: "";
+                        display: block;
+                        width: 65px;
+                        height: 3px;
+                        margin-top: 10px;
+                        background: #d7f1ff;
+                        transform: rotate(-7deg);
+                        border-radius: 10px;
+                    }
+
+
+                /* =========================================================
+                           QUOTE CARD
+                        ========================================================= */
+
+                .quote-card {
+                    position: absolute;
+                    right: 10px;
+                    bottom: 25px;
+                    width: 285px;
+                    padding: 23px 28px;
+                    background: rgba(244,250,255,.95);
+                    color: #174c92;
+                    border-radius: 20px;
+                    box-shadow: 0 15px 40px rgba(0,40,100,.15);
+                    transform: rotate(-2deg);
+                    z-index: 8;
+                }
+
+
+                    .quote-card::before {
+                        content: "“";
+                        font-size: 48px;
+                        line-height: 20px;
+                        font-weight: 800;
+                        color: #0874e9;
+                    }
+
+
+                    .quote-card p {
+                        margin-top: 8px;
+                        font-family: "Caveat", cursive;
+                        font-size: 23px;
+                        line-height: 1.15;
+                    }
+
+
+                .quote-line {
+                    width: 45px;
+                    height: 3px;
+                    background: #1679ea;
+                    margin-top: 12px;
+                }
+
+
+                /* =========================================================
+                           RIGHT LOGIN SECTION
+                        ========================================================= */
+
+                .form-section {
+                    position: relative;
+                    min-height: 500px;
+                    padding: 15px 50px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: radial-gradient( circle at 70% 12%, rgba(210,229,250,.28), transparent 22% ), #f8fbff;
+                }
+
+
+                    .form-section::before {
+                        content: "";
+                        position: absolute;
+                        width: 330px;
+                        height: 70px;
+                        top: 18px;
+                        right: 45px;
+                        background: rgba(225,237,250,.32);
+                        border-radius: 4px;
+                    }
+
+
+                .login-card {
+                    width: min(100%, 590px);
+                    padding: 35px 35px 35px;
+                    background: white;
+                    border: 1px solid #dce6f2;
+                    border-radius: 10px;
+                    box-shadow: 0 10px 35px rgba(20,75,130,.08);
+                    position: relative;
+                    z-index: 2;
+                }
+
+
+                .login-heading {
+                    text-align: center;
+                }
+
+
+                    .login-heading h1 {
+                        font-size: 43px;
+                        line-height: 1;
+                        color: #092b70;
+                        letter-spacing: -1.5px;
+                        font-weight: 800;
+                    }
+
+
+                    .login-heading p {
+                        max-width: 470px;
+                        margin: 17px auto 0;
+                        font-size: 15px;
+                        line-height: 1.65;
+                        color: #566383;
+                    }
+
+
+                /* =========================================================
+                           FORM
+                        ========================================================= */
+
+                .login-form {
+                    margin-top: 37px;
+                }
+
+
+                .field-label {
+                    display: block;
+                    font-size: 16px;
+                    font-weight: 500;
+                    color: #0b2462;
+                    margin-bottom: 11px;
+                }
+
+
+                .phone-input {
+                    height: 57px;
+                    display: flex;
+                    align-items: stretch;
+                    border: 1px solid #bccce0;
+                    border-radius: 7px;
+                    overflow: hidden;
+                    background: white;
+                    transition: .25s ease;
+                }
+
+
+                    .phone-input:focus-within {
+                        border-color: #2675ee;
+                        box-shadow: 0 0 0 3px rgba(38,117,238,.1);
+                    }
+
+
+                .country-code {
+                    width: 72px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 500;
+                    color: #10265f;
+                    border-right: 1px solid #d5dfeb;
+                }
+
+
+                .phone-input input {
+                    flex: 1;
+                    border: 0;
+                    outline: 0;
+                    padding: 0 18px;
+                    font-size: 15px;
+                    color: #18285b;
+                    min-width: 0;
+                }
+
+
+                    .phone-input input::placeholder {
+                        color: #7a849e;
+                    }
+
+
+                /* =========================================================
+                           OTP BUTTON
+                        ========================================================= */
+
+
+                /* =========================================================
+                           TERMS
+                        ========================================================= */
+
+                .terms {
+                    text-align: center;
+                    margin-top: 18px;
+                    font-size: 13px;
+                    color: #626d89;
+                    line-height: 1.7;
+                }
+
+
+                    .terms a {
+                        color: #075fd1;
+                        text-decoration: underline;
+                    }
+
+
+                /* =========================================================
+                           SECURITY FEATURES
+                        ========================================================= */
+
+                .security-box {
+                    width: min(100%, 330px);
+                    margin: 65px auto 0;
+                    padding: 20px 12px;
+                    background: linear-gradient( 135deg, #f9fcff, #eef6ff );
+                    display: grid;
+                    grid-template-columns: repeat(3,1fr);
+                    border-radius: 5px;
+                }
+
+
+                .security-item {
+                    min-height: 75px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    color: #153675;
+                    text-align: center;
+                    padding: 0 8px;
+                }
+
+
+                    .security-item + .security-item {
+                        border-left: 1px solid #9ebce7;
+                    }
+
+
+                    .security-item i {
+                        color: #0867eb;
+                        font-size: 23px;
+                    }
+
+
+                    .security-item span {
+                        font-size: 12px;
+                        line-height: 1.25;
+                        font-weight: 500;
+                    }
+
+
+                /* =========================================================
+                           HELP
+                        ========================================================= */
+
+                .help-box {
+                    margin-top: 25px;
+                }
+
+
+                    .help-box h3 {
+                        font-size: 17px;
+                        color: #0b2869;
+                        margin-bottom: 4px;
+                    }
+
+
+                    .help-box > p {
+                        font-size: 14px;
+                        color: #626d89;
+                        margin-bottom: 14px;
+                    }
+
+
+                .contact-row {
+                    display: flex;
+                    align-items: center;
+                    gap: 30px;
+                    flex-wrap: wrap;
+                }
+
+
+                .contact-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    font-size: 14px;
+                    color: #0757c2;
+                }
+
+
+                    .contact-item i {
+                        color: #082d75;
+                        font-size: 21px;
+                    }
+
+
+                /* =========================================================
+                           FOOTER
+                        ========================================================= */
+
+                .site-footer {
+                    min-height: 62px;
+                    border-top: 1px solid #d3ddea;
+                    background: white;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 0 48px;
+                    color: #1c3971;
+                    font-size: 12px;
+                }
+
+
+                .footer-brand strong {
+                    color: #123c88;
+                }
+
+
+                .footer-links {
+                    display: flex;
+                    align-items: center;
+                    gap: 17px;
+                }
+
+
+                    .footer-links a {
+                        color: #304775;
+                        text-decoration: none;
+                    }
+
+
+                    .footer-links span {
+                        color: #a1abc0;
+                    }
+
+
+                /* =========================================================
+                           OTP MODAL
+                        ========================================================= */
+
+                /* =========================
+                   OTP POPUP
+                ========================= */
+
+                .otp-modal {
+                    position: fixed;
+                    inset: 0;
+                    width: 100%;
+                    height: 100%;
+                    display: none;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 20px;
+                    background: rgba(0, 0, 0, 0.45);
+                    backdrop-filter: blur(5px);
+                    z-index: 999999;
+                }
+
+                    /* JS se ye class add hogi */
+                    .otp-modal.show {
+                        display: flex !important;
+                    }
+
+
+                /* POPUP CARD */
+
+                .otp-modal-card {
+                    width: 100%;
+                    max-width: 430px;
+                    background: #ffffff;
+                    border-radius: 16px;
+                    padding: 32px 25px 24px;
+                    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.20);
+                    animation: otpPopup 0.25s ease;
+                }
+
+
+                /* Animation */
+
+                @keyframes otpPopup {
+
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px) scale(0.97);
+                    }
+
+                    to {
+                        opacity: 1;
+                        transform: translateY(0) scale(1);
+                    }
+                }
+
+
+                /* Heading */
+
+                .otp-modal-card h2 {
+                    margin: 0 0 10px;
+                    color: #103b91;
+                    font-size: 32px;
+                    font-weight: 700;
+                }
+
+
+                /* Subtitle */
+
+                .otp-subtitle {
+                    margin: 0;
+                    color: #60749c;
+                    font-size: 16px;
+                    line-height: 1.45;
+                }
+
+                    .otp-subtitle strong {
+                        display: block;
+                        color: #073b91;
+                        font-size: 18px;
+                        margin-top: 2px;
+                    }
+
+
+                /* OTP BOXES */
+
+                .otp-inputs {
+                    display: flex;
+                    gap: 8px;
+                    margin-top: 52px;
+                    margin-bottom: 26px;
+                }
+
+                    .otp-inputs input {
+                        width: 100%;
+                        min-width: 0;
+                        height: 58px;
+                        border: 2px solid #dbe7f7;
+                        border-radius: 8px;
+                        background: #fff;
+                        outline: none;
+                        text-align: center;
+                        font-size: 25px;
+                        color: #1465e8;
+                        transition: 0.2s;
+                    }
+
+                        .otp-inputs input:focus {
+                            border-color: #287df4;
+                            box-shadow: 0 0 0 2px rgba(40, 125, 244, 0.08);
+                        }
+
+
+                /* RESEND */
+
+                .otp-resend {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 5px;
+                    margin-bottom: 55px;
+                    color: #64769a;
+                    font-size: 14px;
+                }
+
+                    .otp-resend button {
+                        border: none;
+                        background: transparent;
+                        padding: 0;
+                        color: #0861dc;
+                        cursor: pointer;
+                        font-size: 14px;
+                    }
+
+
+                /* VERIFY BUTTON */
+
+                .verify-btn {
+                    width: 100%;
+                    height: 60px;
+                    border: none;
+                    border-radius: 7px;
+                    background: #0964f5;
+                    color: #ffffff;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 15px;
+                    font-size: 19px;
+                    cursor: pointer;
+                }
+
+                    .verify-btn:hover {
+                        background: #0759dd;
+                    }
+
+                    .verify-btn i {
+                        font-size: 19px;
+                    }
+
+
+                /* CHANGE MOBILE */
+
+                .change-mobile {
+                    width: 100%;
+                    margin: 28px 0 65px;
+                    border: none;
+                    background: transparent;
+                    color: #0961d8;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 9px;
+                    font-size: 16px;
+                    cursor: pointer;
+                }
+
+
+                /* SECURITY */
+
+                .otp-security {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    padding: 14px;
+                    border-radius: 8px;
+                    background: #eef8ff;
+                }
+
+                .security-icon {
+                    flex-shrink: 0;
+                    width: 32px;
+                    height: 32px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #0865e8;
+                    font-size: 22px;
+                }
+
+                .otp-security strong {
+                    display: block;
+                    color: #174b9b;
+                    font-size: 12px;
+                    margin-bottom: 3px;
+                }
+
+                .otp-security p {
+                    margin: 0;
+                    color: #50688e;
+                    font-size: 10px;
+                    line-height: 1.4;
+                }
+
+
+                /* =========================
+                   MOBILE
+                ========================= */
+
+                @media (max-width: 480px) {
+
+                    .otp-modal {
+                        padding: 12px;
+                    }
+
+                    .otp-modal-card {
+                        max-width: 100%;
+                        padding: 27px 20px 20px;
+                        border-radius: 14px;
+                    }
+
+                        .otp-modal-card h2 {
+                            font-size: 28px;
+                        }
+
+                    .otp-subtitle {
+                        font-size: 14px;
+                    }
+
+                        .otp-subtitle strong {
+                            font-size: 16px;
+                        }
+
+                    .otp-inputs {
+                        gap: 6px;
+                        margin-top: 40px;
+                        margin-bottom: 23px;
+                    }
+
+                        .otp-inputs input {
+                            height: 53px;
+                            font-size: 22px;
+                        }
+
+                    .otp-resend {
+                        margin-bottom: 42px;
+                        font-size: 12px;
+                    }
+
+                        .otp-resend button {
+                            font-size: 12px;
+                        }
+
+                    .verify-btn {
+                        height: 56px;
+                        font-size: 17px;
+                    }
+
+                    .change-mobile {
+                        margin: 24px 0 43px;
+                        font-size: 14px;
+                    }
+
+                    .otp-security {
+                        padding: 12px 10px;
+                    }
+
+                        .otp-security strong {
+                            font-size: 11px;
+                        }
+
+                        .otp-security p {
+                            font-size: 9px;
+                        }
+                }
+
+
+
+
+                /* =========================================================
+                           TABLET
+                        ========================================================= */
+
+                @media (max-width: 1200px) {
+
+                    .login-main {
+                        grid-template-columns: 52% 48%;
+                    }
+
+                    .visual-inner {
+                        padding-left: 32px;
+                        padding-right: 20px;
+                    }
+
+                    .hero-title {
+                        font-size: 46px;
+                    }
+
+                    .student-wrap {
+                        width: 470px;
+                        right: -50px;
+                    }
+
+                    .quote-card {
+                        right: 5px;
+                        width: 245px;
+                    }
+
+                    .form-section {
+                        padding: 50px 25px;
+                    }
+
+                    .login-card {
+                        padding: 45px 30px;
+                    }
+                }
+
+
+                /* =========================================================
+                           TABLET / SMALL LAPTOP
+                        ========================================================= */
+
+                @media (max-width: 991px) {
+
+                    .login-main {
+                        grid-template-columns: 1fr;
+                    }
+
+                    .visual-section {
+                        min-height: 650px;
+                    }
+
+                    .visual-inner {
+                        min-height: 650px;
+                        max-width: 850px;
+                        margin: auto;
+                    }
+
+                    .hero-title {
+                        max-width: 500px;
+                    }
+
+                    .student-wrap {
+                        width: 470px;
+                        right: -20px;
+                    }
+
+                    .form-section {
+                        min-height: auto;
+                        padding: 55px 25px;
+                    }
+
+                        .form-section::before {
+                            display: none;
+                        }
+
+                    .login-card {
+                        max-width: 650px;
+                    }
+                }
+
+
+                /* =========================================================
+                           MOBILE
+                        ========================================================= */
+
+                @media (max-width: 650px) {
+
+                    .visual-section {
+                        min-height: 720px;
+                    }
+
+                    .visual-inner {
+                        min-height: 720px;
+                        padding: 25px 20px;
+                    }
+                    /* Logo */
+
+                    .brand-icon {
+                        width: 52px;
+                        height: 52px;
+                        font-size: 22px;
+                    }
+
+                    .brand-name strong {
+                        font-size: 29px;
+                    }
+
+                    .brand-name span {
+                        font-size: 10px;
+                    }
+
+                    .tagline {
+                        font-size: 16px;
+                        margin-top: 10px;
+                    }
+                    /* Hero */
+
+                    .hero-content {
+                        margin-top: 35px;
+                    }
+
+                    .hero-title {
+                        font-size: 38px;
+                        letter-spacing: -1.5px;
+                        max-width: 390px;
+                    }
+
+                    .hero-description {
+                        font-size: 15px;
+                        line-height: 1.5;
+                        max-width: 350px;
+                    }
+                    /* Features */
+
+                    .feature-list {
+                        gap: 10px;
+                        margin-top: 25px;
+                    }
+
+                    .feature-icon {
+                        width: 44px;
+                        height: 44px;
+                        flex-basis: 44px;
+                        font-size: 17px;
+                    }
+
+                    .feature {
+                        gap: 12px;
+                    }
+
+                    .feature-text {
+                        font-size: 13px;
+                    }
+                    /* Student */
+
+                    .student-wrap {
+                        width: 400px;
+                        max-width: 100%;
+                        right: -60px;
+                        bottom: -15px;
+                    }
+
+
+                    .quote-card {
+                        width: 215px;
+                        padding: 16px 20px;
+                        right: 8px;
+                        bottom: 15px;
+                    }
+
+                        .quote-card p {
+                            font-size: 19px;
+                        }
+
+
+                    .hand-text {
+                        left: 20px;
+                        bottom: 20px;
+                        font-size: 23px;
+                    }
+                    /* Form */
+
+                    .form-section {
+                        padding: 35px 15px;
+                    }
+
+                    .login-card {
+                        padding: 35px 20px 30px;
+                        border-radius: 14px;
+                    }
+
+                    .login-heading h1 {
+                        font-size: 35px;
+                    }
+
+                    .login-heading p {
+                        font-size: 13px;
+                    }
+
+                    .login-form {
+                        margin-top: 30px;
+                    }
+
+
+                    .phone-input {
+                        height: 54px;
+                    }
+
+                    .country-code {
+                        width: 65px;
+                    }
+
+                    .otp-btn {
+                        height: 54px;
+                        font-size: 17px;
+                    }
+
+
+                    .security-box {
+                        margin-top: 45px;
+                    }
+
+
+                    .contact-row {
+                        gap: 15px;
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+                    /* Footer */
+
+                    .site-footer {
+                        padding: 18px 20px;
+                        flex-direction: column;
+                        gap: 12px;
+                        text-align: center;
+                    }
+
+                    .footer-links {
+                        gap: 10px;
+                        flex-wrap: wrap;
+                        justify-content: center;
+                    }
+                }
+
+
+                /* =========================================================
+                           EXTRA SMALL MOBILE
+                        ========================================================= */
+
+                @media (max-width: 390px) {
+
+                    .visual-section {
+                        min-height: 690px;
+                    }
+
+                    .visual-inner {
+                        min-height: 690px;
+                    }
+
+                    .hero-title {
+                        font-size: 22px;
+                    }
+
+                    .hero-description {
+                        font-size: 14px;
+                    }
+
+                    .student-wrap {
+                        width: 350px;
+                        right: -55px;
+                    }
+
+                    .quote-card {
+                        width: 190px;
+                    }
+
+                        .quote-card p {
+                            font-size: 17px;
+                        }
+
+                    .security-item span {
+                        font-size: 10px;
+                    }
+
+                    .security-box {
+                        padding: 15px 5px;
+                    }
+                }
+
+
+                /* login popup*/
+
+                /* ================================
+                   OTP MODAL
+                ================================ */
+
+                .otp-modal {
+                    position: fixed;
+                    inset: 0;
+                    z-index: 9999;
+                    display: none;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 20px;
+                    background: rgba(10, 30, 70, 0.45);
+                    backdrop-filter: blur(4px);
+                }
+
+                    .otp-modal.show {
+                        display: flex;
+                    }
+
+                .otp-modal-card {
+                    width: 100%;
+                    max-width: 430px;
+                    background: #fff;
+                    border-radius: 18px;
+                    padding: 35px 34px 28px;
+                    box-shadow: 0 20px 60px rgba(0, 40, 120, 0.20);
+                    font-family: Arial, sans-serif;
+                }
+
+                    /* Heading */
+
+                    .otp-modal-card h2 {
+                        margin: 0 0 12px;
+                        color: #103b91;
+                        font-size: 34px;
+                        line-height: 1.2;
+                        font-weight: 700;
+                    }
+
+                .otp-subtitle {
+                    margin: 0;
+                    color: #60749c;
+                    font-size: 17px;
+                    line-height: 1.45;
+                }
+
+                    .otp-subtitle strong {
+                        display: block;
+                        color: #073b91;
+                        font-size: 18px;
+                        font-weight: 700;
+                    }
+
+                /* OTP Inputs */
+
+                .otp-inputs {
+                    display: flex;
+                    gap: 8px;
+                    margin-top: 55px;
+                    margin-bottom: 27px;
+                }
+
+                    .otp-inputs input {
+                        width: 100%;
+                        height: 64px;
+                        min-width: 0;
+                        border: 2px solid #dce7f7;
+                        border-radius: 9px;
+                        outline: none;
+                        text-align: center;
+                        font-size: 27px;
+                        font-weight: 600;
+                        color: #145fe7;
+                        background: #fff;
+                        transition: all 0.2s ease;
+                    }
+
+                        .otp-inputs input:focus {
+                            border-color: #2d82f5;
+                            box-shadow: 0 0 0 2px rgba(45, 130, 245, 0.08);
+                        }
+
+                /* Resend */
+
+                .otp-resend {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                    flex-wrap: wrap;
+                    margin-bottom: 62px;
+                    color: #63759a;
+                    font-size: 14px;
+                }
+
+                    .otp-resend button {
+                        border: 0;
+                        padding: 0;
+                        background: transparent;
+                        color: #075edb;
+                        cursor: pointer;
+                        font-size: 14px;
+                    }
+
+                        .otp-resend button strong {
+                            font-weight: 600;
+                        }
+
+                /* Verify Button */
+
+                .verify-btn {
+                    width: 100%;
+                    height: 62px;
+                    border: 0;
+                    border-radius: 7px;
+                    background: #0964f5;
+                    color: #fff;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 16px;
+                    font-size: 20px;
+                    cursor: pointer;
+                    box-shadow: 0 6px 15px rgba(9, 100, 245, 0.18);
+                    transition: all 0.2s ease;
+                }
+
+                    .verify-btn:hover {
+                        background: #0758da;
+                        transform: translateY(-1px);
+                    }
+
+                    .verify-btn i {
+                        font-size: 20px;
+                    }
+
+                /* Change Mobile */
+
+                .change-mobile {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+                    width: 100%;
+                    margin: 30px 0 72px;
+                    border: 0;
+                    background: transparent;
+                    color: #075edb;
+                    font-size: 16px;
+                    cursor: pointer;
+                }
+
+                    .change-mobile i {
+                        font-size: 15px;
+                    }
+
+                /* Security Box */
+
+                .otp-security {
+                    display: flex;
+                    align-items: center;
+                    gap: 13px;
+                    padding: 15px 14px;
+                    border-radius: 8px;
+                    background: #eff8ff;
+                }
+
+                .security-icon {
+                    flex: 0 0 30px;
+                    width: 30px;
+                    height: 30px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #0964f5;
+                    font-size: 22px;
+                }
+
+                .otp-security strong {
+                    display: block;
+                    margin-bottom: 3px;
+                    color: #174b9b;
+                    font-size: 12px;
+                }
+
+                .otp-security p {
+                    margin: 0;
+                    color: #48648d;
+                    font-size: 10px;
+                    line-height: 1.4;
+                }
+
+
+                /* ================================
+                   MOBILE
+                ================================ */
+
+                @media (max-width: 480px) {
+
+                    .otp-modal {
+                        padding: 12px;
+                    }
+
+                    .otp-modal-card {
+                        padding: 28px 20px 20px;
+                        border-radius: 15px;
+                    }
+
+                        .otp-modal-card h2 {
+                            font-size: 28px;
+                        }
+
+                    .otp-subtitle {
+                        font-size: 15px;
+                    }
+
+                        .otp-subtitle strong {
+                            font-size: 16px;
+                        }
+
+                    .otp-inputs {
+                        gap: 6px;
+                        margin-top: 40px;
+                        margin-bottom: 23px;
+                    }
+
+                        .otp-inputs input {
+                            height: 55px;
+                            font-size: 23px;
+                            border-radius: 7px;
+                        }
+
+                    .otp-resend {
+                        margin-bottom: 45px;
+                        font-size: 12px;
+                    }
+
+                        .otp-resend button {
+                            font-size: 12px;
+                        }
+
+                    .verify-btn {
+                        height: 56px;
+                        font-size: 17px;
+                    }
+
+                    .change-mobile {
+                        margin: 25px 0 45px;
+                        font-size: 14px;
+                    }
+
+                    .otp-security {
+                        padding: 12px 10px;
+                    }
+
+                        .otp-security strong {
+                            font-size: 11px;
+                        }
+
+                        .otp-security p {
+                            font-size: 9px;
+                        }
+                }
+
+
+
+
+                .otp-modal {
+                    position: fixed;
+                    inset: 0;
+                    width: 100%;
+                    height: 100%;
+                    z-index: 99999;
+                    display: none;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 20px;
+                    background: rgba(0, 0, 0, 0.45);
+                    backdrop-filter: blur(4px);
+                }
+
+                    .otp-modal.show {
+                        display: flex;
+                    }
+
+                .otp-modal-card {
+                    width: 100%;
+                    max-width: 430px;
+                    background: #fff;
+                    border-radius: 16px;
+                    padding: 30px 25px 24px;
+                    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.20);
+                    animation: otpPopup 0.25s ease;
+                }
+
+                @keyframes otpPopup {
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px) scale(0.97);
+                    }
+
+                    to {
+                        opacity: 1;
+                        transform: translateY(0) scale(1);
+                    }
+                }
+
+
+                /* ==============================
+                   OTP MODAL OVERLAY
+                ================================= */
+
+                .otp-modal {
+                    position: fixed;
+                    inset: 0;
+                    z-index: 99999;
+                    display: none;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 20px;
+                    background: rgba(4, 25, 70, 0.48);
+                    backdrop-filter: blur(3px);
+                }
+
+                    .otp-modal.show {
+                        display: flex !important;
+                    }
+
+
+                /* ==============================
+                   OTP MODAL CARD
+                ================================= */
+
+                .otp-modal-card {
+                    position: relative;
+                    width: 100%;
+                    max-width: 390px;
+                    background: #ffffff;
+                    border-radius: 14px;
+                    padding: 34px 30px 22px;
+                    box-sizing: border-box;
+                    box-shadow: 0 15px 45px rgba(0, 40, 100, 0.20);
+                    animation: otpModalShow 0.25s ease-out;
+                }
+
+
+                /* Popup animation */
+
+                @keyframes otpModalShow {
+
+                    from {
+                        opacity: 0;
+                        transform: translateY(15px) scale(0.98);
+                    }
+
+                    to {
+                        opacity: 1;
+                        transform: translateY(0) scale(1);
+                    }
+                }
+
+
+                /* ==============================
+                   HEADING
+                ================================= */
+
+                .otp-modal-card h2 {
+                    margin: 0 0 14px;
+                    color: #103c91;
+                    font-size: 32px;
+                    line-height: 1.2;
+                    font-weight: 700;
+                    letter-spacing: -0.5px;
+                }
+
+
+                /* ==============================
+                   SUBTITLE
+                ================================= */
+
+                .otp-subtitle {
+                    margin: 0;
+                    color: #63779d;
+                    font-size: 15px;
+                    line-height: 1.45;
+                }
+
+                    .otp-subtitle strong {
+                        display: block;
+                        margin-top: 2px;
+                        color: #073b91;
+                        font-size: 17px;
+                        font-weight: 700;
+                    }
+
+
+                /* ==============================
+                   OTP INPUTS
+                ================================= */
+
+                .otp-inputs {
+                    display: flex;
+                    gap: 8px;
+                    width: 100%;
+                    margin-top: 58px;
+                    margin-bottom: 25px;
+                }
+
+                    .otp-inputs input {
+                        width: 100%;
+                        height: 58px;
+                        min-width: 0;
+                        padding: 0;
+                        border: 2px solid #d9e5f5;
+                        border-radius: 8px;
+                        outline: none;
+                        background: #ffffff;
+                        text-align: center;
+                        font-size: 25px;
+                        font-weight: 500;
+                        color: #1264e8;
+                        box-sizing: border-box;
+                        transition: all 0.2s ease;
+                    }
+
+                        .otp-inputs input:focus {
+                            border-color: #2c82f4;
+                            box-shadow: 0 0 0 1px #2c82f4;
+                        }
+
+
+                /* ==============================
+                   RESEND OTP
+                ================================= */
+
+                .otp-resend {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 5px;
+                    margin-bottom: 58px;
+                    color: #64769a;
+                    font-size: 13px;
+                }
+
+                    .otp-resend button {
+                        padding: 0;
+                        border: 0;
+                        background: transparent;
+                        color: #0863dc;
+                        font-size: 13px;
+                        cursor: pointer;
+                    }
+
+                        .otp-resend button strong {
+                            font-weight: 600;
+                        }
+
+
+                /* ==============================
+                   VERIFY BUTTON
+                ================================= */
+
+                .verify-btn {
+                    width: 100%;
+                    height: 56px;
+                    border: 0;
+                    border-radius: 7px;
+                    background: #0865f5;
+                    color: #ffffff;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 15px;
+                    font-size: 18px;
+                    font-weight: 400;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                    box-shadow: 0 5px 12px rgba(8, 101, 245, 0.16);
+                }
+
+                    .verify-btn:hover {
+                        background: #0759dc;
+                    }
+
+                    .verify-btn i {
+                        font-size: 18px;
+                    }
+
+
+                /* ==============================
+                   CHANGE MOBILE
+                ================================= */
+
+                .change-mobile {
+                    width: 100%;
+                    margin: 27px 0 68px;
+                    padding: 0;
+                    border: 0;
+                    background: transparent;
+                    color: #0962d9;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 9px;
+                    font-size: 15px;
+                    cursor: pointer;
+                }
+
+                    .change-mobile i {
+                        font-size: 14px;
+                    }
+
+
+                /* ==============================
+                   SECURITY BOX
+                ================================= */
+
+                .otp-security {
+                    width: 100%;
+                    min-height: 64px;
+                    display: flex;
+                    align-items: center;
+                    gap: 11px;
+                    padding: 12px 13px;
+                    box-sizing: border-box;
+                    border-radius: 7px;
+                    background: #eef8ff;
+                }
+
+                .security-icon {
+                    flex: 0 0 28px;
+                    width: 28px;
+                    height: 28px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #0865eb;
+                    font-size: 21px;
+                }
+
+                .otp-security strong {
+                    display: block;
+                    margin-bottom: 2px;
+                    color: #174b98;
+                    font-size: 11px;
+                    font-weight: 600;
+                }
+
+                .otp-security p {
+                    margin: 0;
+                    color: #52698d;
+                    font-size: 9px;
+                    line-height: 1.35;
+                }
+
+
+                /* ==============================
+                   MOBILE
+                ================================= */
+
+                @media (max-width: 480px) {
+
+                    .otp-modal {
+                        padding: 10px;
+                    }
+
+                    .otp-modal-card {
+                        max-width: 370px;
+                        padding: 30px 25px 20px;
+                        border-radius: 12px;
+                    }
+
+                        .otp-modal-card h2 {
+                            font-size: 30px;
+                        }
+
+                    .otp-subtitle {
+                        font-size: 14px;
+                    }
+
+                        .otp-subtitle strong {
+                            font-size: 16px;
+                        }
+
+                    .otp-inputs {
+                        gap: 7px;
+                        margin-top: 55px;
+                        margin-bottom: 24px;
+                    }
+
+                        .otp-inputs input {
+                            height: 57px;
+                            font-size: 23px;
+                        }
+
+                    .otp-resend {
+                        margin-bottom: 55px;
+                        font-size: 12px;
+                    }
+
+                        .otp-resend button {
+                            font-size: 12px;
+                        }
+
+                    .verify-btn {
+                        height: 55px;
+                        font-size: 18px;
+                    }
+
+                    .change-mobile {
+                        margin: 27px 0 65px;
+                        font-size: 15px;
+                    }
+
+                    .otp-security {
+                        min-height: 62px;
+                        padding: 11px 10px;
+                    }
+                }
+
+
+                button.otp-btn {
+                    width: 100% !important;
+                    height: 52px !important;
+                    padding: 0 20px !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    gap: 12px !important;
+                    border: none !important;
+                    border-radius: 7px !important;
+                    background: #0865f5 !important;
+                    color: #fff !important;
+                    font-size: 17px !important;
+                    font-weight: 500 !important;
+                    cursor: pointer;
+                    margin-top: 20px;
+                }
+
+
+                /*close button */
+
+
+                .otp-modal-card {
+                    position: relative;
+                }
+
+                .otp-close-btn {
+                    position: absolute;
+                    top: 14px;
+                    right: 14px;
+                    width: 34px;
+                    height: 34px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: none;
+                    border-radius: 50%;
+                    background: #f1f5f9;
+                    color: #334155;
+                    font-size: 20px;
+                    cursor: pointer;
+                    z-index: 5;
+                    transition: all 0.25s ease;
+                }
+
+                    .otp-close-btn:hover {
+                        background: #e2e8f0;
+                        color: #1769e8;
+                        transform: rotate(90deg);
+                    }
+
+                .otp-verify-link {
+                    display: block;
+                    text-decoration: none;
+                }
+
+                    .otp-verify-link .verify-btn {
+                        width: 100%;
+                    }
+    

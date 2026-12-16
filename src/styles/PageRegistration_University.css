@@ -1,0 +1,100 @@
+
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .lock-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        .password-input {
+            padding-left: 40px !important;
+            padding-right: 45px !important;
+        }
+
+        .eye-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #777;
+            z-index: 5;
+        }
+
+        /* ===== Desktop / Tablet ===== */
+
+        /* ===== Desktop / Tablet ===== */
+        .otp-btn-wrapper {
+            position: relative;
+        }
+
+        .otp-timer-btn {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: auto !important; /* 🔥 text ke hisaab se */
+            min-width: auto !important;
+            padding: 6px 14px; /* nice compact look */
+        }
+
+        /* ===== Mobile ===== */
+        @media (max-width: 767px) {
+
+            .otp-btn-wrapper {
+                position: static;
+            }
+
+            .otp-timer-btn {
+                position: static;
+                width: fit-content !important; /* 🔥 sirf text jitna */
+                margin-top: 8px;
+                margin-left: auto; /* right align (optional) */
+                margin-right: auto; /* center align (optional) */
+                display: inline-flex; /* text ke hisaab se box */
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+
+
+
+
+
+
+        .field-error {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .is-invalid {
+            border-color: #dc3545 !important;
+        }
+
+        .is-valid {
+            border-color: #28a745 !important;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+            .input-icon i {
+                position: absolute;
+                left: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #6c757d;
+            }
+
+            .input-icon input,
+            .input-icon select {
+                padding-left: 35px;
+            }
+    

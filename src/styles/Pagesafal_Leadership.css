@@ -1,0 +1,120 @@
+
+    /* =========================================================
+        DISCIPLINE TABS
+        ========================================================= */
+
+    .discipline-tab {
+        width: 100%;
+        border: 1px solid var(--ad-border);
+        cursor: pointer;
+        font-family: 'Inter', sans-serif;
+        appearance: none;
+        -webkit-appearance: none;
+    }
+
+        .discipline-tab:focus {
+            outline: none;
+        }
+
+        .discipline-tab.active {
+            background: rgba(22, 107, 255, 0.06);
+            border-color: var(--ad-blue);
+            box-shadow: 0 8px 26px rgba(22, 107, 255, 0.12);
+            transform: translateY(-3px);
+        }
+
+            .discipline-tab.active .dc-chevron {
+                color: var(--ad-blue);
+                transform: translateX(3px);
+            }
+
+    .dc-chevron {
+        transition: all 0.25s ease;
+    }
+
+    /* Different icon colors */
+
+    .icon-finance {
+        background: rgba(82, 108, 126, 0.10);
+        color: #526c7e;
+    }
+
+        .icon-finance i {
+            color: #526c7e;
+        }
+
+    .icon-business i {
+        color: #8b775e;
+    }
+
+    .icon-commerce i {
+        color: #6f2cff;
+    }
+
+    .icon-engineering i {
+        color: #4b5fd1;
+    }
+
+    .icon-agriculture i {
+        color: #58a645;
+    }
+
+    .icon-healthcare i {
+        color: #665499;
+    }
+
+    .icon-education i {
+        color: #5f5198;
+    }
+
+    .icon-law i {
+        color: #fea353;
+    }
+
+    .icon-media i {
+        color: #5b6394;
+    }
+
+    .icon-hospitality i {
+        color: #5b6394;
+    }
+
+    .icon-biotech i {
+        color: #5b6394;
+    }
+
+    .icon-professional i {
+        color: #101828;
+    }
+
+
+    /* =========================================================
+        DYNAMIC DETAIL CONTENT
+        ========================================================= */
+
+    #disciplineContent {
+        transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+        #disciplineContent.content-changing {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+    .dynamic-heading {
+        transition: all 0.3s ease;
+    }
+
+
+    /* Mobile */
+
+    @media (max-width: 767.98px) {
+
+        .discipline-tab {
+            min-height: 125px;
+        }
+
+        .discipline-card h3 {
+            font-size: 11px;
+        }
+    }

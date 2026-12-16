@@ -1,0 +1,26 @@
+.website-auth-register {padding: clamp(24px,5vw,64px) 16px; background:#f4f7fc; min-height:65vh;}
+.website-auth-card {max-width:660px; margin:0 auto; background:white; border:1px solid #e0e7f1; border-radius:18px; padding:clamp(20px,5vw,42px); color:#10235b; box-shadow:0 8px 30px #182b5520;}
+.website-auth-card h1 {font-size:clamp(25px,4vw,34px); margin-bottom:12px;}
+.website-auth-card p {margin:10px 0; line-height:1.55; font-weight:400;}
+.website-auth-card form {display:grid; gap:12px; margin-top:24px;}
+.website-auth-card label {display:block; font-weight:600; margin:4px 0;}
+.website-auth-card input {width:100%; min-width:0; border:1px solid #bfcde0; border-radius:9px; padding:12px; background:white; color:#10235b;}
+.website-auth-contact {display:grid; gap:8px;}
+.website-auth-input-row {display:flex; align-items:center; gap:8px;}
+.website-auth-prefix {padding:10px 4px; white-space:nowrap;}
+.website-auth-primary,.website-auth-secondary {display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:9px; padding:12px 18px; font-weight:600; text-decoration:none; cursor:pointer;}
+.website-auth-primary {background:#405fe4; color:white;}
+.website-auth-secondary {background:#edf2ff; color:#2448ae; white-space:nowrap;}
+.website-auth-primary:disabled,.website-auth-secondary:disabled {opacity:.55; cursor:not-allowed;}
+.website-auth-hint {font-size:13px; color:#53647c;}
+.website-auth-error {color:#b42318; font-size:14px;}
+.website-auth-card a:not(.website-auth-primary) {color:#2448ae; text-decoration:underline;}
+.website-auth-tabs {display:flex; gap:8px; padding:4px; background:#eef2fa; border-radius:10px; margin-bottom:20px;}
+.website-auth-tabs button {flex:1; border:0; background:transparent; color:#394b68; border-radius:8px; padding:12px 8px; font-weight:600;}
+.website-auth-tabs button[aria-pressed=true] {background:#405fe4;color:#fff;}
+.website-auth-tabs button:disabled {opacity:.7;}
+@media(max-width:420px){.website-auth-input-row{flex-wrap:wrap}.website-auth-input-row input{flex:1}.website-auth-input-row button{width:100%}}
+
+.website-auth-main {min-width:0; padding-top:16px;}
+.website-auth-main .login-main {overflow:visible;}
+@media(max-width:900px){.website-auth-main .form-section{align-items:flex-start;padding-top:32px;}}

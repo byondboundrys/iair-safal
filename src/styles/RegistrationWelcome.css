@@ -1,0 +1,10 @@
+
+.safal-welcome-overlay{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:20px;background:rgba(10,31,58,.55);overflow:auto}
+.safal-welcome-panel{width:min(100%,470px);background:white;color:#173452;border-radius:22px;padding:32px;text-align:center;box-shadow:0 20px 80px #08284f40}
+.safal-welcome-panel h2{font-size:26px;font-weight:750;margin:16px 0 10px}
+.safal-welcome-panel p{font-size:15px;color:#536579;margin:10px 0}
+.safal-welcome-details{background:#f3f7fc;border-radius:12px;padding:16px;margin:18px 0;text-align:left}
+.safal-welcome-check{display:grid;place-items:center;margin:auto;width:68px;height:68px;border-radius:50%;background:#e5f5eb;color:#118443;font-size:36px}
+.safal-welcome-spinner{width:48px;height:48px;margin:auto;border:4px solid #dce8f8;border-top-color:#1768ef;border-radius:50%;animation:safal-welcome-spin 1s linear infinite}
+@keyframes safal-welcome-spin{to{transform:rotate(360deg)}}
+.safal-welcome-link{display:block;background:#166bff;color:white!important;border-radius:10px;padding:14px;margin-top:18px;text-decoration:none;font-weight:650}

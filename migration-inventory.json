@@ -1,0 +1,358 @@
+{
+  "views": [
+    {
+      "source": "safal/About.cshtml",
+      "route": "/safal/About",
+      "component": "Pagesafal_About.tsx",
+      "legacyScriptsExcluded": 0
+    },
+    {
+      "source": "safal/AcademicCouncil.cshtml",
+      "route": "/safal/AcademicCouncil",
+      "component": "Pagesafal_AcademicCouncil.tsx",
+      "legacyScriptsExcluded": 0
+    },
+    {
+      "source": "safal/AcademicDiscipline.cshtml",
+      "route": "/safal/AcademicDiscipline",
+      "component": "Pagesafal_AcademicDiscipline.tsx",
+      "legacyScriptsExcluded": 1
+    },
+    {
+      "source": "safal/AgricultureTrack.cshtml",
+      "route": "/safal/AgricultureTrack",
+      "component": "Pagesafal_AgricultureTrack.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/AiEducationLearning.cshtml",
+      "route": "/safal/AiEducationLearning",
+      "component": "Pagesafal_AiEducationLearning.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/AiforBusinessTrack.cshtml",
+      "route": "/safal/AiforBusinessTrack",
+      "component": "Pagesafal_AiforBusinessTrack.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/AiForCommerceTrack.cshtml",
+      "route": "/safal/AiForCommerceTrack",
+      "component": "Pagesafal_AiForCommerceTrack.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/AiForEngineering.cshtml",
+      "route": "/safal/AiForEngineering",
+      "component": "Pagesafal_AiForEngineering.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/AiIecLab.cshtml",
+      "route": "/safal/AiIecLab",
+      "component": "Pagesafal_AiIecLab.tsx",
+      "legacyScriptsExcluded": 0
+    },
+    {
+      "source": "safal/AILiteracy.cshtml",
+      "route": "/safal/AILiteracy",
+      "component": "Pagesafal_AILiteracy.tsx",
+      "legacyScriptsExcluded": 0
+    },
+    {
+      "source": "safal/BeyondAIToolsArticle.cshtml",
+      "route": "/safal/BeyondAIToolsArticle",
+      "component": "Pagesafal_BeyondAIToolsArticle.tsx",
+      "legacyScriptsExcluded": 0
+    },
+    {
+      "source": "safal/CommunicationJournalismTrack.cshtml",
+      "route": "/safal/CommunicationJournalismTrack",
+      "component": "Pagesafal_CommunicationJournalismTrack.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/Conatct.cshtml",
+      "route": "/safal/Conatct",
+      "component": "Pagesafal_Conatct.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/Contact.cshtml",
+      "route": "/safal/Contact",
+      "component": "Pagesafal_Contact.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/ExploreAiCourses.cshtml",
+      "route": "/safal/ExploreAiCourses",
+      "component": "Pagesafal_ExploreAiCourses.tsx",
+      "legacyScriptsExcluded": 1
+    },
+    {
+      "source": "safal/FinanceFintechTrack.cshtml",
+      "route": "/safal/FinanceFintechTrack",
+      "component": "Pagesafal_FinanceFintechTrack.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/FutureAi.cshtml",
+      "route": "/safal/FutureAi",
+      "component": "Pagesafal_FutureAi.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/HealthcareAiTrack.cshtml",
+      "route": "/safal/HealthcareAiTrack",
+      "component": "Pagesafal_HealthcareAiTrack.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/HospitalityTourism.cshtml",
+      "route": "/safal/HospitalityTourism",
+      "component": "Pagesafal_HospitalityTourism.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/Index.cshtml",
+      "route": "/safal/Index",
+      "component": "Pagesafal_Index.tsx",
+      "legacyScriptsExcluded": 0
+    },
+    {
+      "source": "safal/IndustryAdvisoryBoard.cshtml",
+      "route": "/safal/IndustryAdvisoryBoard",
+      "component": "Pagesafal_IndustryAdvisoryBoard.tsx",
+      "legacyScriptsExcluded": 0
+    },
+    {
+      "source": "safal/InsidetheAITransformation.cshtml",
+      "route": "/safal/InsidetheAITransformation",
+      "component": "Pagesafal_InsidetheAITransformation.tsx",
+      "legacyScriptsExcluded": 0
+    },
+    {
+      "source": "safal/KnowledgeHub.cshtml",
+      "route": "/safal/KnowledgeHub",
+      "component": "Pagesafal_KnowledgeHub.tsx",
+      "legacyScriptsExcluded": 1
+    },
+    {
+      "source": "safal/LawGovernanceTrack.cshtml",
+      "route": "/safal/LawGovernanceTrack",
+      "component": "Pagesafal_LawGovernanceTrack.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/Leadership.cshtml",
+      "route": "/safal/Leadership",
+      "component": "Pagesafal_Leadership.tsx",
+      "legacyScriptsExcluded": 1
+    },
+    {
+      "source": "safal/MissionVission.cshtml",
+      "route": "/safal/MissionVission",
+      "component": "Pagesafal_MissionVission.tsx",
+      "legacyScriptsExcluded": 0
+    },
+    {
+      "source": "safal/PrivacyPolicy.cshtml",
+      "route": "/safal/PrivacyPolicy",
+      "component": "Pagesafal_PrivacyPolicy.tsx",
+      "legacyScriptsExcluded": 0
+    },
+    {
+      "source": "safal/RefundPolicy.cshtml",
+      "route": "/safal/RefundPolicy",
+      "component": "Pagesafal_RefundPolicy.tsx",
+      "legacyScriptsExcluded": 0
+    },
+    {
+      "source": "safal/ScientificResearch.cshtml",
+      "route": "/safal/ScientificResearch",
+      "component": "Pagesafal_ScientificResearch.tsx",
+      "legacyScriptsExcluded": 2
+    },
+    {
+      "source": "safal/TermsConditions.cshtml",
+      "route": "/safal/TermsConditions",
+      "component": "Pagesafal_TermsConditions.tsx",
+      "legacyScriptsExcluded": 0
+    },
+    {
+      "source": "Registration/Student.cshtml",
+      "route": "/Registration/Student",
+      "component": "PageRegistration_Student.tsx",
+      "legacyScriptsExcluded": 7
+    },
+    {
+      "source": "Registration/University.cshtml",
+      "route": "/Registration/University",
+      "component": "PageRegistration_University.tsx",
+      "legacyScriptsExcluded": 3
+    },
+    {
+      "source": "Registration/CollegeRegistration.cshtml",
+      "route": "/Registration/CollegeRegistration",
+      "component": "PageRegistration_CollegeRegistration.tsx",
+      "legacyScriptsExcluded": 3
+    },
+    {
+      "source": "Registration/counsellor.cshtml",
+      "route": "/Registration/counsellor",
+      "component": "PageRegistration_counsellor.tsx",
+      "legacyScriptsExcluded": 4
+    },
+    {
+      "source": "Student/Login.cshtml",
+      "route": "/Student/Login",
+      "component": "PageStudent_Login.tsx",
+      "legacyScriptsExcluded": 2
+    }
+  ],
+  "externalMediaFallbacks": [
+    "/SAFAL/Images/safal-logo (1).png",
+    "/SAFAL/Images/salfal-demo-img.png",
+    "/SAFAL/images/college.png",
+    "/SAFAL/images/iair-img.png",
+    "/SAFAL/img/AI for Scientific Research.png",
+    "/SAFAL/img/AI-IEC-lab-banner.png",
+    "/SAFAL/img/AIR-ABOUT (1).png",
+    "/SAFAL/img/AI\\ for\\ Scientific\\ Research.png",
+    "/SAFAL/img/ARTICLE-3.png",
+    "/SAFAL/img/Agriculture-banner.png",
+    "/SAFAL/img/B-3.png",
+    "/SAFAL/img/Consensus.png",
+    "/SAFAL/img/DUCATION-LEARNING.png",
+    "/SAFAL/img/Education-learning-banner-web.png",
+    "/SAFAL/img/Engineering-technology-banner.png",
+    "/SAFAL/img/FINANCE-FINTECH-banner-hero.png",
+    "/SAFAL/img/GOVERNER-COUNCIL-BG.png",
+    "/SAFAL/img/Google AI Studio.jpg",
+    "/SAFAL/img/Governance-Public-Policy.png",
+    "/SAFAL/img/Healthcare-\\ Medical-Sciences-banner.png",
+    "/SAFAL/img/Hospitality-Tourism-banner.png",
+    "/SAFAL/img/K.jpg",
+    "/SAFAL/img/LEADERSHIP.png",
+    "/SAFAL/img/Law-Governance-banner.png",
+    "/SAFAL/img/Media-Communication-banner.png",
+    "/SAFAL/img/Navya.png",
+    "/SAFAL/img/Power-BI-Logo.png",
+    "/SAFAL/img/Scientific-research-banner.png",
+    "/SAFAL/img/Zapier.png",
+    "/SAFAL/img/about-img (3).png",
+    "/SAFAL/img/academic-banner.png",
+    "/SAFAL/img/academic-desclipline..png",
+    "/SAFAL/img/account-commerce-banner-hero.png",
+    "/SAFAL/img/adobe.png",
+    "/SAFAL/img/agri.png",
+    "/SAFAL/img/agricltural-banner.png",
+    "/SAFAL/img/agrivultural-imgg.png",
+    "/SAFAL/img/ai-articles (2).png",
+    "/SAFAL/img/ai-for-business.png",
+    "/SAFAL/img/ai-for-engineer.png",
+    "/SAFAL/img/ai-ice.png",
+    "/SAFAL/img/ajay.png",
+    "/SAFAL/img/arika-mam (1) (1).png",
+    "/SAFAL/img/arika-mam (1).png",
+    "/SAFAL/img/article-1 (2).png",
+    "/SAFAL/img/article-1.jpeg",
+    "/SAFAL/img/article-1.png",
+    "/SAFAL/img/article-2-slide.png",
+    "/SAFAL/img/article-2.png",
+    "/SAFAL/img/article-3 (3).png",
+    "/SAFAL/img/article-hero-bg.png",
+    "/SAFAL/img/article-new (1).png",
+    "/SAFAL/img/ashish-sir (1) (1).png",
+    "/SAFAL/img/ashish-sir.png",
+    "/SAFAL/img/avisory/Mohit.jpg",
+    "/SAFAL/img/avisory/atul-tiwari.jpg",
+    "/SAFAL/img/avisory/mandeep.jpeg",
+    "/SAFAL/img/avisory/maneesh.jpg",
+    "/SAFAL/img/avisory/manish-agrwal.jpeg",
+    "/SAFAL/img/avisory/manoj-mittal.png",
+    "/SAFAL/img/avisory/mlay-agr.jpeg",
+    "/SAFAL/img/avisory/rajeev-gupta.jpeg",
+    "/SAFAL/img/avisory/rakesh.jpeg",
+    "/SAFAL/img/avisory/sam.jpeg",
+    "/SAFAL/img/avisory/sanjeev.jpeg",
+    "/SAFAL/img/avisory/sonal.jpeg",
+    "/SAFAL/img/avisory/veneet.jpg",
+    "/SAFAL/img/avisory/vishal ghandi.jpeg",
+    "/SAFAL/img/avisory/vivek-doger.jpeg",
+    "/SAFAL/img/buffer-logo.png",
+    "/SAFAL/img/business-management-banner-hero.png",
+    "/SAFAL/img/business-management-banner.png",
+    "/SAFAL/img/business-management.png",
+    "/SAFAL/img/canva.jpg",
+    "/SAFAL/img/capcut-logo.jpg",
+    "/SAFAL/img/certificate.png",
+    "/SAFAL/img/chat-gpt-logo.png",
+    "/SAFAL/img/claude.png",
+    "/SAFAL/img/coomerece-accounting.png",
+    "/SAFAL/img/copliot.jpg",
+    "/SAFAL/img/dainik-jagaran (1).png",
+    "/SAFAL/img/ecommerce-img.png",
+    "/SAFAL/img/education-learning-banner.png",
+    "/SAFAL/img/educationlearning.png",
+    "/SAFAL/img/engineering-banner.png",
+    "/SAFAL/img/engineering.png",
+    "/SAFAL/img/excel-ai.png",
+    "/SAFAL/img/finance-fintech-banner.png",
+    "/SAFAL/img/fintech (2).png",
+    "/SAFAL/img/fintech-img.png",
+    "/SAFAL/img/gamma.jpg",
+    "/SAFAL/img/gogle-eart.jpg",
+    "/SAFAL/img/google-map.jpg",
+    "/SAFAL/img/googlegemini.png",
+    "/SAFAL/img/googlegemini.svg",
+    "/SAFAL/img/gourav.png",
+    "/SAFAL/img/harshil (1).png",
+    "/SAFAL/img/header-logo-iair.png",
+    "/SAFAL/img/healthcare-banner.png",
+    "/SAFAL/img/healthcare-img.png",
+    "/SAFAL/img/helathcare.png",
+    "/SAFAL/img/hospiitalties.png",
+    "/SAFAL/img/hospital-banner.png",
+    "/SAFAL/img/hospitalties.png",
+    "/SAFAL/img/iaic-lab-img-bg.png",
+    "/SAFAL/img/iair-footer-logo (2).png",
+    "/SAFAL/img/knowledge-hub-bg.png",
+    "/SAFAL/img/knowledge-hub-img.png",
+    "/SAFAL/img/law-gov-banner.png",
+    "/SAFAL/img/law-governence (1).png",
+    "/SAFAL/img/manas.png",
+    "/SAFAL/img/media-banner.png",
+    "/SAFAL/img/media-comm.png",
+    "/SAFAL/img/media.png",
+    "/SAFAL/img/microsoft-icon.png",
+    "/SAFAL/img/mission-vision.png",
+    "/SAFAL/img/new-article-post.png",
+    "/SAFAL/img/new-fg.png",
+    "/SAFAL/img/notebook-lm.png",
+    "/SAFAL/img/perplexity.png",
+    "/SAFAL/img/power-bi.jpg",
+    "/SAFAL/img/power-query.jpg",
+    "/SAFAL/img/privacy-policy (2).png",
+    "/SAFAL/img/puneet-sir.png",
+    "/SAFAL/img/rajeev-sir.png",
+    "/SAFAL/img/ravi.png",
+    "/SAFAL/img/ravikant.jpeg",
+    "/SAFAL/img/reffund.png",
+    "/SAFAL/img/reg-form-b.png",
+    "/SAFAL/img/reg-img.png",
+    "/SAFAL/img/rohan-.png",
+    "/SAFAL/img/scientific-banner.png",
+    "/SAFAL/img/scientific-research.png",
+    "/SAFAL/img/sreya-mam.png",
+    "/SAFAL/img/student-img.png",
+    "/SAFAL/img/taly-prime-icon.png",
+    "/SAFAL/img/taly-prime.jpg",
+    "/SAFAL/img/terms (2).png",
+    "/SAFAL/img/university-bg-img.png",
+    "/SAFAL/img/vishkha.png",
+    "/SAFAL/img/z-news (1).svg",
+    "/SAFAL/img/zoho.png"
+  ]
+}

@@ -1,0 +1,47 @@
+import { h } from "../components/element";
+
+export default function Pagesafal_RefundPolicy() {
+  return <>
+{h("section",{"className": "hero-section"} ,
+h("div",{"className": "hero-bg-grid"}),
+h("div",{"className": "hero-overlay"}),
+h("div",{"className": "container-fluid px-4 px-lg-5"} ,
+h("div",{"className": "row align-items-center hero-row"} ,
+h("div",{"className": "col-lg-6 hero-left"} ,
+h("span",{"className": "eyebrow-badge"} ,
+h("i",{"className": "bi bi-stars me-1"}),
+" Refund Policy "),
+h("h1",{"className": "hero-heading"} ,
+"\r\n                    Refund ",
+h("span",{"className": "text-blue"} ,
+" &  "),
+"\r\n                    Policy  ",
+h("br",{})),
+h("p",{"className": "hero-subtitle"} ,
+"\r\n                    Welcome to IAiR. Please read our Refund Policy carefully before enrolling in any program or using our services.\r\n                ")),
+h("div",{"className": "col-lg-6 hero-right"} ,
+h("div",{"className": "hero-image-wrap"} ,
+h("div",{"className": "hero-student-image"} ,
+h("img",{"src": "/SAFAL/img/reffund.png", "width": "400", "alt": "", "loading": "lazy"})),
+h("div",{"className": "floating-card card-healthcare", "style": {"opacity": "0"}} ,
+h("div",{"className": "fc-icon"} ,
+h("i",{"className": "bi bi-heart-pulse-fill"})),
+h("div",{"className": "fc-text"} ,
+"AI for Healthcare")),
+h("div",{"className": "floating-card card-engineering", "style": {"opacity": "0"}} ,
+h("div",{"className": "fc-icon"} ,
+h("i",{"className": "bi bi-gear-fill"})),
+h("div",{"className": "fc-text"} ,
+"AI for Engineering")),
+h("div",{"className": "floating-card card-finance", "style": {"opacity": "0"}} ,
+h("div",{"className": "fc-icon"} ,
+h("i",{"className": "bi bi-graph-up-arrow"})),
+h("div",{"className": "fc-text"} ,
+"AI for Finance")))))))}
+{h("section",{"className": "terms-wrapper"} ,
+h("div",{"className": "terms-item"} ,
+h("div",{"className": "terms-content"} ,
+h("p",{} ,
+"\r\n                All payments made to IAiR are non-refundable and non-cancellable once processed through the payment gateway\r\n            "))))}
+  </>;
+}

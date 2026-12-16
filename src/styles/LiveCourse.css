@@ -1,0 +1,53 @@
+/* Minimal adaptations for variable-length LMS content, scoped to the live template. */
+.live-course-details .cdp-hero .row { min-height: 380px; }
+.live-course-details .live-course-banner-space { min-height: 380px; }
+.live-course-details .cdp-hero-img { object-fit: contain; }
+.live-course-details .cdp-hero-actions a { display: inline-flex; align-items: center; justify-content: center; }
+.live-course-details .live-course-experience-label { font-weight: 700; font-size: 13px; margin-bottom: 0; color: var(--cdp-text); }
+.live-course-details .live-course-journey { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:24px 12px; align-items:start; }
+.live-course-details .cdp-sidebar .cdp-btn-outline { margin-top:12px; }
+.live-course-details [id] { scroll-margin-top: 110px; }
+.live-course-details .cdp-tab.active { border-bottom:2px solid var(--cdp-primary); }
+.live-course-details .cdp-tool-logo img { object-fit:contain; }
+.live-course-details .cdp-acc-title { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:991.98px) {
+ .live-course-details .live-course-banner-space { min-height:0; }
+ .live-course-details .cdp-hero .row { min-height:0; }
+ .live-course-details .cdp-hero-img { height:auto; max-height:280px; }
+ .live-course-details .cdp-sidebar { top:0; }
+}
+
+/* Keep only the primary fee card pinned, not the full (potentially tall) sidebar. */
+@media (min-width: 992px) {
+ .live-course-details { overflow-x: clip; overflow-y: visible; }
+ .live-course-details .cdp-body,
+ .live-course-details .cdp-body > .row,
+ .live-course-details .cdp-body > .row > aside {
+   overflow: visible;
+ }
+ .live-course-details .cdp-body > .row { align-items: stretch; }
+ .live-course-details .cdp-body > .row > aside {
+   align-self: stretch;
+   height: auto;
+ }
+ .live-course-details .cdp-body > .row > aside > .cdp-sidebar {
+   position: relative;
+   top: auto;
+   height: 100%;
+   max-height: none;
+   overflow: visible;
+ }
+ .live-course-details .cdp-sidebar > .cdp-price-card {
+   position: sticky;
+   top: 100px;
+   z-index: 5;
+   background-color: #fff;
+ }
+}
+@media (max-width: 991.98px) {
+ .live-course-details .cdp-sidebar,
+ .live-course-details .cdp-sidebar > .cdp-price-card {
+   position: static;
+   top: auto;
+ }
+}
