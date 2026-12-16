@@ -1,0 +1,77 @@
+# Builds the production release package for the SAFAL website.
+#
+# Pull request to main : full checks + packaging (proves the release builds), nothing uploaded.
+# Push to main / manual: same, and the package is uploaded as a workflow artifact.
+#
+# Build settings are public values baked into the JavaScript, so they are GitHub *variables*
+# (Settings → Secrets and variables → Actions → Variables), never secrets.
+# Required: VITE_IAIR_URL, VITE_WEBSITE_API_BASE, VITE_LMS_URL (https://, not localhost).
+# Payment credentials live only in the LMS backend's server .env, never here.
+name: Release package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-package-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Check, build and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_IAIR_URL: ${{ vars.VITE_IAIR_URL }}
+      VITE_WEBSITE_API_BASE: ${{ vars.VITE_WEBSITE_API_BASE }}
+      VITE_LMS_URL: ${{ vars.VITE_LMS_URL }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (lockfile only)
+        run: npm ci --no-audit --no-fund
+
+      - name: Check production build settings
+        run: node deploy/package-release.mjs --check-build-env
+
+      - name: Source inventory check
+        run: npm run check:source
+
+      - name: Build (typecheck + production bundle, no source maps)
+        run: npm run build
+
+      - name: Release version
+        id: version
+        run: echo "value=$(date -u +%Y.%m.%d)-r${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Package (IIS config, scan, checksum)
+        run: node deploy/package-release.mjs --version ${{ steps.version.outputs.value }}
+
+      - name: Upload release package
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: iair-safal-${{ steps.version.outputs.value }}
+          path: |
+            release-out/*.zip
+            release-out/*.zip.sha256
+            release-out/*.manifest.json
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

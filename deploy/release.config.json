@@ -1,0 +1,9 @@
+{
+  "app": "iair-safal",
+  "type": "static",
+  "distDir": "dist",
+  "exclude": ["_redirects", ".htaccess"],
+  "requiredBuildVars": ["VITE_IAIR_URL", "VITE_WEBSITE_API_BASE", "VITE_LMS_URL"],
+  "httpsBuildVars": ["VITE_IAIR_URL", "VITE_WEBSITE_API_BASE", "VITE_LMS_URL"],
+  "optionalBuildVars": []
+}

@@ -6,3 +6,5 @@ dist/
 *.local
 *.log
 .vscode/
+# Production release packages (deploy/package-release.mjs)
+release-out/
