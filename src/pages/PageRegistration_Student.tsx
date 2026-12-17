@@ -34,7 +34,7 @@ export default function PageRegistration_Student(){
   async function pay(intent:PaymentIntent,checkOnly=false){
     try{
       const result=await (checkOnly?paymentStatus(intent):openPayment(intent));
-      if(result.status==='FULFILLED'){setConfirmation(old=>({...old,courseName:result.courseName||old?.courseName,batchName:result.batchName||old?.batchName}));clearIntent();setPayment(null);setEnrollmentStatus('ENROLLED');setPaymentNotice('Payment verified and course enrolled.');}
+      if(result.status==='FULFILLED'){setConfirmation(old=>({...old,courseName:result.courseName||old?.courseName,batchName:result.batchName||old?.batchName,emailSent:result.emailSent??old?.emailSent}));clearIntent();setPayment(null);setEnrollmentStatus('ENROLLED');setPaymentNotice('Payment verified and course enrolled.');}
       else setPaymentNotice(result.message??'Payment not yet confirmed. You can retry or check payment status.');
     }catch(e){setError(e instanceof Error?e.message:'Payment could not be verified.');}
   }
@@ -125,7 +125,7 @@ export default function PageRegistration_Student(){
       if(!courseId||!selected||!quote||quoteBusy)throw new Error('Select a course and wait for the fee to load.');
       submitted=true;setRegistering(true);
       const result=await completeRegistration({courseId,fullName:name.trim(),email:e,mobile:m,emailCode:challenges.email.code,mobileCode:challenges.mobile.code,captchaId:captcha.id,captchaAnswer,coupon:appliedCoupon,expectedTotalPaise:quote.totalPaise});
-      setRegistering(false);setConfirmation({courseName:result.courseName,batchName:result.batchName,emailSent:result.emailSent});
+      setRegistering(false);setConfirmation(result.enrollmentStatus==='ENROLLED'?{courseName:result.courseName,batchName:result.batchName,emailSent:result.emailSent}:null);
       setEnrollmentStatus(result.enrollmentStatus);
       setCaptcha(null);setCaptchaAnswer('');
       setChallenges({mobile:empty(),email:empty()});setDone(true);
@@ -135,7 +135,7 @@ export default function PageRegistration_Student(){
   }
   function otpLabel(channel:OtpChannel){const c=challenges[channel],s=Math.max(0,Math.ceil((c.retryAt-now)/1000));return s>0?`Resend in ${s}s`:c.target?"Resend OTP":"Send OTP";}
   return <>
-{registering&&<div className="safal-welcome-overlay" role="status" aria-live="polite"><div className="safal-welcome-panel"><div className="safal-welcome-spinner"/><h2>Completing your registration</h2><p>Please keep this page open while we create your account.</p></div></div>}
+{registering&&<div className="safal-welcome-overlay" role="status" aria-live="polite"><div className="safal-welcome-panel"><div className="safal-welcome-spinner"/><h2>Completing your registration</h2><p>Please keep this page open while we verify your registration.</p></div></div>}
 {done&&enrollmentStatus==='ENROLLED'&&<div className="safal-welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="safal-welcome-title"><div className="safal-welcome-panel"><div className="safal-welcome-check" aria-hidden="true">✓</div><h2 id="safal-welcome-title">Registration Successful!</h2><p>Your course enrolment is confirmed.</p><div className="safal-welcome-details"><strong>{confirmation?.courseName||selected?.title||'Selected course'}</strong>{confirmation?.batchName&&<p>Assigned batch: {confirmation.batchName}</p>}</div><p>{confirmation?.emailSent===true?'Your account details have been sent to your registered email.':confirmation?.emailSent===false?'Your account is ready, but the welcome email could not be sent. Sign in using OTP or reset your password.':'Sign in to view your course and batch details.'}</p><a autoFocus className="safal-welcome-link" href={lmsLoginUrl}>Continue to LMS →</a></div></div>}
 {h("section",{"className": "registration-section student-registration"} ,
 h("div",{"className": "registration-wrapper"} ,
@@ -231,9 +231,9 @@ h("span",{"id": "captchaMsg",role:"status",style:{fontSize:"12px",color:"#b91c1c
 h("span",{"id": "spnCouponMsg",role:"status",style:{fontSize:"12px",color:couponError?"#b91c1c":"#475569"}},couponError||(appliedCoupon&&quote?`Coupon applied: ₹${money(quote.discountPaise)} discount.`:selected?.websiteFeePaise===null?"Fee not configured.":"")),
 error && h("p",{role:"alert",style:{color:"#b91c1c",fontSize:"13px",fontWeight:400}},error),
 !done && courseId && h("p",{},h("a",{href:"/student/login?course="+encodeURIComponent(courseId)},"Already registered? Sign in to purchase or resume payment.")),
-!done && h("p",{role:"status",style:{fontSize:"12px",fontWeight:400}},(quote?.totalPaise===0?'Free course: registration includes automatic batch enrolment.':'Payment is verified before automatic batch enrolment.')),
-done && confirmation && h("p",{role:"status",style:{fontSize:"13px"}},confirmation.emailSent?"Account details sent to your registered email.":"Welcome email could not be sent. You can sign in with OTP."),
-done && h("p",{role:"status",style:{fontSize:"13px",fontWeight:400}},(enrollmentStatus==='ENROLLED'?'Course enrolled. ':'Account created. Payment required before enrolment. '),h("a",{href:enrollmentStatus==="ENROLLED"?lmsLoginUrl:"/student/login"+(courseId?'?course='+encodeURIComponent(courseId):'')},"Continue to login")),
+!done && h("p",{role:"status",style:{fontSize:"12px",fontWeight:400}},(quote?.totalPaise===0?'Free course: registration includes automatic batch enrolment.':'Payment is verified before account creation and automatic batch enrolment.')),
+done && enrollmentStatus==='ENROLLED' && confirmation && h("p",{role:"status",style:{fontSize:"13px"}},confirmation.emailSent===true?"Account details sent to your registered email.":confirmation.emailSent===false?"Welcome email could not be sent. You can sign in with OTP.":"Your account and enrolment are ready."),
+done && h("p",{role:"status",style:{fontSize:"13px",fontWeight:400}},(enrollmentStatus==='ENROLLED'?'Course enrolled. ':'Registration verified. Complete payment to create your account. '),enrollmentStatus==="ENROLLED"&&h("a",{href:lmsLoginUrl},"Continue to login")),
 paymentNotice && h("p",{role:"status",style:{fontSize:"13px"}},paymentNotice),
 payment && h("p",{role:"status"},`Order amount: ₹${money(payment.totalPaise)}`),
 payment && h("button",{type:"button",className:"otp-btn",disabled:busy,onClick:()=>void retry(true)},"Check payment status"),

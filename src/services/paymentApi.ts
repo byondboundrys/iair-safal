@@ -1,7 +1,7 @@
 import { post, authenticatedPost } from './otpApi';
 export type PaymentIntent={orderId:string;courseId:string;token:string;totalPaise:number};
 export type RegistrationResult={courseName?:string;batchName?:string;emailSent?:boolean;message?:string;enrollmentStatus:'ENROLLED'|'PAYMENT_REQUIRED';payment?:PaymentIntent};
-type Status={courseName?:string;batchName?:string;status:string;message?:string;providerStatus?:string;paymentSessionId?:string;mode?:'sandbox'|'production';totalPaise?:number};
+type Status={emailSent?:boolean;courseName?:string;batchName?:string;status:string;message?:string;providerStatus?:string;paymentSessionId?:string;mode?:'sandbox'|'production';totalPaise?:number};
 const storageKey='safal.checkout.v1';
 export function saveIntent(intent:PaymentIntent){try{sessionStorage.setItem(storageKey,JSON.stringify(intent));}catch{/* in-memory flow still works */}}
 export function readIntent():PaymentIntent|null{try{const value=JSON.parse(sessionStorage.getItem(storageKey)||'null');return value&&typeof value.orderId==='string'&&typeof value.token==='string'?value:null;}catch{return null;}}
