@@ -1,9 +1,11 @@
+import { useContactEnquiry } from "../components/useContactEnquiry";
 import routeCss0 from "../styles/Pagesafal_Contact.css?inline";
 import { useRouteStyles } from "../components/useRouteStyles";
 import { h } from "../components/element";
 
 
 export default function Pagesafal_Contact() {
+  useContactEnquiry();
   useRouteStyles([routeCss0]);
   return <>
 {h("section",{"className": "hero-section", "style": {"backgroundImage": "url('/SAFAL/img/contact-banner (1).png')"}} ,
@@ -86,7 +88,7 @@ h("h2",{"className": "cnt9_form_title"} ,
 h("p",{"className": "cnt9_form_text"} ,
 "\r\n                Fill out the form below and our team will contact you soon.\r\n            "),
 h("div",{"id": "contactMessage", "className": "alert", "style": {"display": "none", "marginTop": "15px"}}),
-h("form",{"className": "cnt9_form", "id": "contactForm", "novalidate": ""} ,
+h("form",{"className": "cnt9_form", "id": "contactForm", "data-live-enquiry": true, "noValidate": true} ,
 h("div",{"className": "cnt9_input_box"} ,
 h("input",{"type": "text", "name": "Name", "placeholder": "Your Name", "className": "cnt9_input", "maxLength": "100", "required": true})),
 h("div",{"className": "cnt9_input_box"} ,

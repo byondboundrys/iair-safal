@@ -1,0 +1,37 @@
+.website-member-content .website-member-state {grid-column:1/-1; width:100%; margin: 0; padding:24px 12px; text-align:center; color:#475569;}
+.website-member-content .leaders-row {flex-wrap:wrap;}
+.website-member-content .leader-card, .website-member-content .council-member, .website-member-content .faculty-column, .website-member-content .advisor-card {min-width:0; overflow-wrap:anywhere;}
+.website-member-content .faculty-info {min-width:0; overflow-wrap:anywhere;}
+.website-member-content .faculty-icon {overflow:hidden;}
+.website-member-content .faculty-icon img {width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.website-member-content .member-image,.website-member-content .advisor-img {position:relative;}
+.website-member-content .website-photo-icon,.website-member-content .website-photo-missing::after {display:grid; place-items:center; width:100%; height:100%; color:#66758d;}
+.website-member-content .website-photo-missing::after {content:""; background:#eef1f5; border-radius:50%;}
+.website-member-content .council-member {padding-top:8px;padding-bottom:8px;}
+@media(max-width:1200px){
+  .council-members.website-member-content {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .faculty-grid.website-member-content {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:850px){
+  .council-members.website-member-content, .faculty-grid.website-member-content, .advisory-grid.website-member-content {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .faculty-grid.website-member-content .faculty-column {padding:0 12px;border:0;}
+  .council-members.website-member-content .council-member::after {display:none;}
+}
+@media(max-width:520px){
+  .council-members.website-member-content,.faculty-grid.website-member-content,.advisory-grid.website-member-content {grid-template-columns:minmax(0,1fr);}
+  .website-member-content .faculty-column {padding:0 4px;}
+  .website-member-content .advisor-card {width:100%;max-width:100%;box-sizing:border-box;}
+}
+/* Fixed-height legacy advisor cards clipped longer dynamic descriptions. */
+.advisory-grid.website-member-content .advisor-card {height:auto;min-height:293px;}
+@media(max-width:768px){
+  .advisory-grid.website-member-content {gap:16px;}
+  .advisory-grid.website-member-content .advisor-card {min-height:0;padding:20px 14px;}
+  .advisory-grid.website-member-content .advisor-card p {font-size:12px;line-height:1.5;}
+}
+@media(max-width:850px){
+  .council-wrapper:has(.website-member-content){flex-direction:column;align-items:stretch;gap:12px;}
+  .council-wrapper:has(.website-member-content) .council-title {display:block;width:auto;}
+  .council-wrapper:has(.website-member-content) .council-title br {display:none;}
+  .council-members.website-member-content,.faculty-grid.website-member-content {display:grid;}
+}
