@@ -1,4 +1,4 @@
-import { lmsLoginUrl } from '../services/websiteApi';
+import { lmsLoginUrl, websiteConfig } from '../services/websiteApi';
 import { h } from "../components/element";
 
 export default function Header() {
@@ -46,7 +46,7 @@ h("a",{"className": "dropdown-item", "href": "/safal/MissionVission"} ,
 h("li",{"className": "nav-item"} ,
 h("a",{"className": "nav-link", "href": "/safal/Contact"} ,
 "Contact Us")),
-h("li",{"className":"nav-item"},h("a",{"className":"nav-link","href":"https://iair.org.in/"},"IAiR Website"))),
+h("li",{"className":"nav-item"},h("a",{"className":"nav-link","href":websiteConfig.iairUrl},"IAiR Website"))),
 h("div",{"className": "d-flex align-items-center nav-actions"} ,
 h("a",{"href": lmsLoginUrl, "className": "btn btn-login me-2"} ,
 "Login"),

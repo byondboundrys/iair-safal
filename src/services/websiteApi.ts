@@ -1,6 +1,6 @@
 /** Integration boundary only. No real endpoint is contacted by the migration preview. */
 export const websiteConfig = {
-  iairUrl: import.meta.env.VITE_IAIR_URL || (import.meta.env.DEV ? 'http://localhost:5174/' : 'https://iair.org.in/'),
+  iairUrl: import.meta.env.VITE_IAIR_URL || (import.meta.env.DEV ? 'http://localhost:5174/' : ''),
   lmsUrl: import.meta.env.VITE_LMS_URL || '',
   apiBase: import.meta.env.VITE_WEBSITE_API_BASE || '',
 };
