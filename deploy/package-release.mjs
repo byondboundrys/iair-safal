@@ -39,6 +39,10 @@ const commit = process.env.GITHUB_SHA || git(['rev-parse', 'HEAD']) || 'unknown'
 const dirty = !process.env.GITHUB_SHA && (git(['status', '--porcelain']) ?? '') !== '';
 const version = args.version || process.env.RELEASE_VERSION || localVersion(commit);
 if (!/^[0-9A-Za-z][0-9A-Za-z._-]{0,63}$/.test(version)) fail(`Invalid version "${version}" (letters, digits, . _ - only).`);
+// Which environment the build is for (e.g. uat, production). Builds with environment-specific
+// URLs baked in set it; the server refuses a package made for a different environment.
+const environment = process.env.RELEASE_ENVIRONMENT || null;
+if (environment !== null && !/^[a-z][a-z0-9-]{0,19}$/.test(environment)) fail(`Invalid RELEASE_ENVIRONMENT "${environment}".`);
 
 const name = `${cfg.app}-${version}`;
 const outDir = resolve(root, args.out || 'release-out');
@@ -46,7 +50,7 @@ const stageRoot = join(outDir, 'stage');
 const stage = join(stageRoot, name);
 const zipPath = join(outDir, `${name}.zip`);
 
-log(`Packaging ${cfg.app} ${version} (${cfg.type}) from ${commit.slice(0, 12)}${dirty ? ' + uncommitted changes' : ''}`);
+log(`Packaging ${cfg.app} ${version} (${cfg.type}${environment ? `, ${environment}` : ''}) from ${commit.slice(0, 12)}${dirty ? ' + uncommitted changes' : ''}`);
 if (dirty) warn('The working tree has uncommitted changes. Use CI builds for production releases.');
 rmSync(stage, { recursive: true, force: true });
 rmSync(zipPath, { force: true });
@@ -57,7 +61,7 @@ else if (cfg.type === 'node') await packNode();
 else fail(`Unknown type "${cfg.type}" in release.config.json`);
 
 writeJson(join(stage, 'RELEASE.json'), {
-  app: cfg.app, version, type: cfg.type, commit, builtAt: new Date().toISOString(),
+  app: cfg.app, version, type: cfg.type, environment, commit, builtAt: new Date().toISOString(),
   node: process.version, platform: `${process.platform}-${process.arch}`,
 });
 
@@ -71,6 +75,7 @@ writeJson(join(outDir, `${name}.manifest.json`), {
   app: cfg.app,
   version,
   type: cfg.type,
+  environment,
   commit,
   dirty,
   builtAt: new Date().toISOString(),
@@ -227,7 +232,7 @@ function checkBuildEnv() {
     console.log(`✓ ${key} = ${value}`);
   }
   for (const key of cfg.optionalBuildVars || []) console.log(`  ${key} = ${(process.env[key] || '').trim() || '(empty)'}`);
-  if (!ok) console.error('Set these as GitHub repository variables (Settings → Secrets and variables → Actions → Variables).');
+  if (!ok) console.error('Set these in GitHub: Settings → Environments → ' + (process.env.RELEASE_ENVIRONMENT || '<environment>') + ' → Environment variables.');
   return ok;
 }
 

@@ -1,10 +1,12 @@
-# Builds the production release package for the SAFAL website.
+# Builds the release package for the SAFAL website.
 #
 # Pull request to main : full checks + packaging (proves the release builds), nothing uploaded.
-# Push to main / manual: same, and the package is uploaded as a workflow artifact.
+# Push to main         : UAT build, uploaded as a workflow artifact.
+# Manual (Run workflow): choose uat or production.
 #
-# Build settings are public values baked into the JavaScript, so they are GitHub *variables*
-# (Settings → Secrets and variables → Actions → Variables), never secrets.
+# The site URLs are baked into the JavaScript at build time, so each environment has its own
+# values: Settings -> Environments -> uat / production -> Environment variables. They are public
+# values, never secrets.
 # Required: VITE_IAIR_URL, VITE_WEBSITE_API_BASE, VITE_LMS_URL (https://, not localhost).
 # Payment credentials live only in the LMS backend's server .env, never here.
 name: Release package
@@ -15,20 +17,28 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      environment:
+        description: Which environment the build is for
+        type: choice
+        options: [uat, production]
+        default: uat
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-package-${{ github.ref }}
+  group: release-package-${{ github.ref }}-${{ inputs.environment || 'uat' }}
   cancel-in-progress: true
 
 jobs:
   package:
-    name: Check, build and package
+    name: Check, build and package (${{ inputs.environment || 'uat' }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    environment: ${{ inputs.environment || 'uat' }}
     env:
+      RELEASE_ENVIRONMENT: ${{ inputs.environment || 'uat' }}
       VITE_IAIR_URL: ${{ vars.VITE_IAIR_URL }}
       VITE_WEBSITE_API_BASE: ${{ vars.VITE_WEBSITE_API_BASE }}
       VITE_LMS_URL: ${{ vars.VITE_LMS_URL }}
@@ -47,7 +57,7 @@ jobs:
       - name: Install dependencies (lockfile only)
         run: npm ci --no-audit --no-fund
 
-      - name: Check production build settings
+      - name: Check build settings
         run: node deploy/package-release.mjs --check-build-env
 
       - name: Source inventory check
@@ -58,7 +68,7 @@ jobs:
 
       - name: Release version
         id: version
-        run: echo "value=$(date -u +%Y.%m.%d)-r${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+        run: echo "value=$(date -u +%Y.%m.%d)-r${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}-${RELEASE_ENVIRONMENT}" >> "$GITHUB_OUTPUT"
 
       - name: Package (IIS config, scan, checksum)
         run: node deploy/package-release.mjs --version ${{ steps.version.outputs.value }}
