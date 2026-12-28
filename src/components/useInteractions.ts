@@ -25,6 +25,20 @@ export function useInteractions(){const navigate=useNavigate();useEffect(()=>{
  listen(document,'submit',e=>{if((e.target as Element)?.closest('[data-live-otp], [data-live-enquiry]'))return;e.preventDefault();showNotice();});
  listen(document,'keydown',e=>{if((e as KeyboardEvent).key==='Escape')closeDialog();});
  listen(document,'click',e=>{const t=(e.target as Element).closest<HTMLElement>('button,a,[data-bs-dismiss],.enroll-modal-overlay,.discipline-tab');if(!t || t.closest('[data-live-otp], [data-live-enquiry]'))return;const text=t.textContent?.trim().toLowerCase()??'';
+  // The migrated SAFAL site loads Bootstrap CSS but not Bootstrap JS:
+  // implement its mobile navigation toggle explicitly.
+  if(t.classList.contains('navbar-toggler')){
+    e.preventDefault();
+    const menu=byId('mainNav');
+    const isOpen=menu?.classList.toggle('show') ?? false;
+    t.setAttribute('aria-expanded',String(isOpen));
+    return;
+  }
+  if(t.closest('#mainNav') && t.matches('.nav-link:not(.dropdown-toggle), .dropdown-item')){
+    const menu=byId('mainNav');
+    menu?.classList.remove('show');
+    document.querySelector('.navbar-toggler')?.setAttribute('aria-expanded','false');
+  }
   if(t.id==='iairBackToTop'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return;}
   if(t.id==='aboutIAIRDropdown'){e.preventDefault();const menu=byId('aboutIAIRMenu');const open=menu?.classList.toggle('dropdown-open');t.setAttribute('aria-expanded',String(!!open));return;}
   if(t.classList.contains('discipline-tab')){e.preventDefault();document.querySelectorAll('.discipline-tab').forEach(x=>x.classList.toggle('active',x===t));document.querySelectorAll('.discipline-content').forEach(x=>x.classList.toggle('active-content',x.id===t.dataset.target));byId(t.dataset.target??'')?.scrollIntoView({behavior:'smooth',block:'start'});return;}

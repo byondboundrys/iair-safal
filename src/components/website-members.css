@@ -35,3 +35,28 @@
   .council-wrapper:has(.website-member-content) .council-title br {display:none;}
   .council-members.website-member-content,.faculty-grid.website-member-content {display:grid;}
 }
+
+/* Governing Council: two leadership cards, then four council members,
+   followed by rows of five. Source ordering still comes from the API. */
+@media (min-width: 1001px) {
+  .website-member-content .leaders-row.row-four .leader-card {
+    box-sizing: border-box;
+    flex: 0 1 215px;
+    width: min(215px, calc((100% - 60px) / 4));
+  }
+}
+@media (min-width: 651px) and (max-width: 1000px) {
+  .website-member-content .leaders-row.row-four .leader-card {
+    box-sizing: border-box;
+    flex: 0 1 calc((100% - 20px) / 2);
+    width: calc((100% - 20px) / 2);
+    max-width: 215px;
+  }
+}
+@media (max-width: 650px) {
+  .website-member-content .leaders-row.row-four .leader-card {
+    box-sizing: border-box;
+    flex: 0 1 calc(50% - 6px);
+    width: calc(50% - 6px);
+  }
+}

@@ -1,0 +1,97 @@
+/* IAiR/SAFAL go-live responsive fixes.
+   Scoped fixes supplement existing designs; no content or desktop redesign. */
+html { -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+img, video, iframe, svg { max-width: 100%; }
+img, video { height: auto; }
+.content-area, .content-area > *, main, section { min-width: 0; }
+:is(.container, .container-fluid, .row, .col, [class*="col-"]) { min-width: 0; }
+:is(h1,h2,h3,h4,h5,h6,p,a,span) { overflow-wrap: break-word; }
+:is(input,textarea,select,button) { max-width: 100%; }
+:where(.table-responsive) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* SAFAL Knowledge Hub carousel: make linked photos fill slides.
+   The original CSS only targeted direct child <img>, but JSX has <a><img>. */
+.featured-news-slider .featured-news > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.featured-news-slider .featured-news > a > img {
+  display: block;
+  width: 100% !important;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.featured-news-slider .slider-arrow {
+  opacity: 1;
+  background: rgba(9,31,65,.55);
+  touch-action: manipulation;
+}
+.featured-news-slider .slider-arrow:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.featured-news-slider .slider-dots { max-width: calc(100% - 100px); }
+
+@media (max-width: 1199.98px) {
+  .iair-navbar .container-fluid { flex-wrap: wrap; }
+  .digital-media-container { grid-template-columns: minmax(0,1fr) !important; }
+  .digital-news-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; }
+  .news-section, .digital-media-main { min-width: 0; }
+}
+
+@media (max-width: 991.98px) {
+  .iair-navbar .navbar-brand, .iair-navbar .iair-logo { min-width: 0; max-width: calc(100% - 76px); }
+  .iair-navbar .navbar-brand img { max-width: 100%; width: min(270px, 100%); height: auto; }
+  .iair-navbar .navbar-collapse { flex-basis: 100%; max-height: calc(100dvh - 90px); overflow-y: auto; }
+  .iair-navbar .navbar-collapse.show { display: block; }
+  .iair-navbar .navbar-nav { align-items: stretch; }
+  .iair-navbar .nav-link { white-space: normal; }
+  .hero-section .hero-row { row-gap: 20px; }
+  .digital-news-grid { grid-template-columns: minmax(0,1fr) !important; }
+  .digital-news-list { height: auto !important; max-height: 390px; overflow: auto; }
+  .digital-news-list marquee { max-height: 390px; }
+  .featured-news-slider { min-height: 330px; }
+}
+@media (max-width: 767.98px) {
+  .digital-media-section1 { padding-inline: 12px !important; }
+  .digital-media-container, .digital-media-main, .digital-news-grid { width: 100%; min-width: 0; }
+  .digital-section-header { flex-wrap: wrap; gap: 12px; }
+  .featured-news-slider { min-height: 250px; max-width: 100%; }
+  .featured-news-slider .slider-arrow { width: 40px; height: 40px; }
+  .digital-news-item { align-items: flex-start; gap: 12px; }
+  .digital-news-item .news-thumb { width: 74px; min-width: 74px; height: 74px; bottom: 0; }
+  .digital-news-item .news-info { min-width: 0; flex: 1 1 0; }
+  .digital-news-item h4, .digital-news-item .news-info h4 { overflow-wrap: anywhere; font-size: clamp(13px,3.7vw,16px) !important; line-height: 1.4; }
+  .digital-news-item .article-author span { font-size: 12px !important; line-height: 1.4; }
+  .news-section .news-card { min-width: 0; padding-inline: 12px; }
+  .news-section .news-card .news-content, .article-meta { min-width: 0; }
+  .iair-future-container, .iair-future-left, .iair-future-buttons { min-width: 0; }
+  .iair-future-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .iair-future-buttons a { max-width: 100%; white-space: normal; }
+  :is(.modal-dialog, .enroll-modal-box, .brochure-modal, .register-box) { max-width: calc(100vw - 24px); }
+  :is(.modal-body, .modal-content, .enroll-modal-box) { min-width: 0; }
+}
+@media (max-width: 479.98px) {
+  .iair-navbar .container-fluid { padding-inline: 12px !important; }
+  .iair-navbar .navbar-brand img { width: min(195px, 100%); }
+  .featured-news-slider { min-height: 210px; }
+  .digital-news-item .news-thumb { width: 60px; min-width: 60px; height: 60px; }
+  .digital-section-header h2 { font-size: clamp(20px,6vw,27px); }
+}
+@media (prefers-reduced-motion: reduce) {
+ .featured-news-slider .featured-news { transition: none; }
+}
+
+/* Readable form and table primitives across registration, contact and member pages. */
+@media (max-width: 767.98px) {
+  :is(.form-control, .form-select, input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+    min-width: 0;
+  }
+  :is(.modal-content, .card, .news-card, .profile-card) { max-width: 100%; }
+  :is(.modal-footer, .card-footer, .news-bottom) { flex-wrap: wrap; gap: 8px; }
+  :is(.modal-dialog, .modal-content) { max-height: 95dvh; }
+  :is(.modal-body) { overflow-y: auto; }
+}

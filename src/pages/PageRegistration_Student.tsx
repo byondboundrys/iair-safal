@@ -10,10 +10,10 @@ import { h } from "../components/element";
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { openPayment, paymentStatus, saveIntent, readIntent, clearIntent, type PaymentIntent } from '../services/paymentApi';
-import { completeRegistration, requestRegistrationCode, requestCaptcha } from '../services/registrationApi';
+import { completeRegistration, requestRegistrationCode, verifyRegistrationCode, requestCaptcha } from '../services/registrationApi';
 import { publicGet, usePublicData, type PublicCourse } from '../services/publicCatalogue';
 import type { OtpChannel } from '../services/otpApi';
-type Challenge={target:string;code:string;retryAt:number;notice:string;failed?:boolean};
+type Challenge={target:string;code:string;retryAt:number;notice:string;failed?:boolean;verified?:boolean;verifying?:boolean};
 type Quote={basePaise:number;discountPaise:number;netPaise:number;gstPaise:number;totalPaise:number};
 const money=(v:number|undefined)=>v===undefined?'—':(v/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const empty=():Challenge=>({target:'',code:'',retryAt:0,notice:''});
@@ -109,6 +109,39 @@ export default function PageRegistration_Student(){
     }catch(e){setChallenges(old=>({...old,[channel]:{...old[channel],notice:e instanceof Error?e.message:'Could not request code.',failed:true}}));}
     finally{locked.current=false;setBusy(false);}
   }
+  // Verify each OTP once it is six digits. Only the latest code/target can
+  // update the state; editing the value invalidates the previous success.
+  useEffect(()=>{
+    const timers:ReturnType<typeof setTimeout>[]=[];
+    (['mobile','email'] as const).forEach(channel=>{
+      const challenge=challenges[channel];
+      if(challenge.verified || challenge.verifying || !/^\d{6}$/.test(challenge.code) || !challenge.target)return;
+      const code=challenge.code, destination=challenge.target;
+      timers.push(setTimeout(()=>{
+        setChallenges(old=>{
+          const current=old[channel];
+          if(current.code!==code || current.target!==destination || current.verified || current.verifying)return old;
+          return {...old,[channel]:{...current,verifying:true,notice:'Verifying OTP…',failed:false}};
+        });
+        void verifyRegistrationCode(channel,destination,code)
+          .then(result=>setChallenges(old=>{
+            const current=old[channel];
+            if(current.code!==code || current.target!==destination)return old;
+            return {...old,[channel]:{...current,verified:result.verified,verifying:false,notice:result.verified?'OTP verified successfully.':'OTP could not be verified.',failed:!result.verified}};
+          }))
+          .catch(error=>setChallenges(old=>{
+            const current=old[channel];
+            if(current.code!==code || current.target!==destination)return old;
+            return {...old,[channel]:{...current,verifying:false,failed:true,notice:error instanceof Error?error.message:'Verification failed. Please retry.'}};
+          }));
+      },350));
+    });
+    return ()=>timers.forEach(clearTimeout);
+  },[challenges.mobile.code,challenges.mobile.target,challenges.mobile.verified,challenges.email.code,challenges.email.target,challenges.email.verified]);
+  function editOtp(channel:OtpChannel,value:string){
+    const code=value.replace(/\D/g,'').slice(0,6);
+    setChallenges(old=>({...old,[channel]:{...old[channel],code,verified:false,verifying:false,notice:'',failed:false}}));
+  }
   async function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();event.stopPropagation();
     await submitAccount();
@@ -120,7 +153,7 @@ export default function PageRegistration_Student(){
     try{
       const e=target('email'),m=target('mobile');
       if(name.trim().length<2)throw new Error('Enter your full name.');
-      if(challenges.email.target!==e || challenges.mobile.target!==m || !/^\d{6}$/.test(challenges.email.code) || !/^\d{6}$/.test(challenges.mobile.code))throw new Error('Request and enter both six-digit verification codes.');
+      if(challenges.email.target!==e || challenges.mobile.target!==m || !challenges.email.verified || !challenges.mobile.verified)throw new Error('Verify both email and mobile OTPs before continuing.');
       if(!captcha||!/^\d{5}$/.test(captchaAnswer))throw new Error('Enter the five-digit CAPTCHA.');
       if(!courseId||!selected||!quote||quoteBusy)throw new Error('Select a course and wait for the fee to load.');
       submitted=true;setRegistering(true);
@@ -133,7 +166,7 @@ export default function PageRegistration_Student(){
     }catch(e){setError(e instanceof Error?e.message:'Registration failed.');if(submitted)void refreshCaptcha();}
     finally{setRegistering(false);locked.current=false;setBusy(false);}
   }
-  function otpLabel(channel:OtpChannel){const c=challenges[channel],s=Math.max(0,Math.ceil((c.retryAt-now)/1000));return s>0?`Resend in ${s}s`:c.target?"Resend OTP":"Send OTP";}
+  function otpLabel(channel:OtpChannel){const c=challenges[channel],s=Math.max(0,Math.ceil((c.retryAt-now)/1000));if(c.verified)return '✓ Verified';if(c.verifying)return 'Verifying…';return s>0?`Resend in ${s}s`:c.target?"Resend OTP":"Send OTP";}
   return <>
 {registering&&<div className="safal-welcome-overlay" role="status" aria-live="polite"><div className="safal-welcome-panel"><div className="safal-welcome-spinner"/><h2>Completing your registration</h2><p>Please keep this page open while we verify your registration.</p></div></div>}
 {done&&enrollmentStatus==='ENROLLED'&&<div className="safal-welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="safal-welcome-title"><div className="safal-welcome-panel"><div className="safal-welcome-check" aria-hidden="true">✓</div><h2 id="safal-welcome-title">Registration Successful!</h2><p>Your course enrolment is confirmed.</p><div className="safal-welcome-details"><strong>{confirmation?.courseName||selected?.title||'Selected course'}</strong>{confirmation?.batchName&&<p>Assigned batch: {confirmation.batchName}</p>}</div><p>{confirmation?.emailSent===true?'Your account details have been sent to your registered email.':confirmation?.emailSent===false?'Your account is ready, but the welcome email could not be sent. Sign in using OTP or reset your password.':'Sign in to view your course and batch details.'}</p><a autoFocus className="safal-welcome-link" href={lmsLoginUrl}>Continue to LMS →</a></div></div>}
@@ -176,8 +209,8 @@ h("span",{} ,
 h("div",{"className": "otp-wrap"} ,
 h("div",{"className": "input-box"} ,
 h("i",{"className": "fa-solid fa-shield-halved"}),
-h("input",{"type": "text", "placeholder": "Enter OTP", "id": "txtOTP", value:challenges.mobile.code, disabled:busy||done, onChange:(e:React.ChangeEvent<HTMLInputElement>)=>setChallenges(old=>({...old,mobile:{...old.mobile,code:e.target.value.replace(/\D/g,"").slice(0,6)}})), "maxLength": "6", "inputMode": "numeric"})),
-h("button",{"className": "otp-btn", "id": "btnOtp", "type": "button", disabled:busy||done||challenges.mobile.retryAt>now, onClick:()=>void send("mobile")} ,
+h("input",{"type": "text", "placeholder": "Enter OTP", "id": "txtOTP", value:challenges.mobile.code, disabled:busy||done||challenges.mobile.verified, onChange:(e:React.ChangeEvent<HTMLInputElement>)=>editOtp("mobile",e.target.value), "maxLength": "6", "inputMode": "numeric"})),
+h("button",{"className": challenges.mobile.verified ? "otp-btn is-verified" : "otp-btn", "id": "btnOtp", "type": "button", disabled:busy||done||challenges.mobile.verified||challenges.mobile.verifying||challenges.mobile.retryAt>now, onClick:()=>void send("mobile")} ,
 otpLabel("mobile"))),otpNotice("mobile")),
 h("div",{"className": "form-group full"} ,
 h("label",{} ,
@@ -187,7 +220,7 @@ h("span",{} ,
 h("div",{"className": "input-box"} ,
 h("i",{"className": "fa-regular fa-envelope"}),
 h("input",{"type": "email", "placeholder": "Enter your email address", "id": "txtEmail", value:email, disabled:busy||done, onChange:(e:React.ChangeEvent<HTMLInputElement>)=>change("email",e.target.value)}))),
-email.trim() && h("div",{className:"form-group full"},h("label",{},"OTP Verification (Email) ",h("span",{},"*")),h("div",{className:"otp-wrap"},h("div",{className:"input-box"},h("i",{className:"fa-solid fa-shield-halved"}),h("input",{id:"txtEmailOTP",type:"text",placeholder:"Enter OTP",maxLength:6,inputMode:"numeric",autoComplete:"one-time-code",value:challenges.email.code,disabled:busy||done,onChange:(e:React.ChangeEvent<HTMLInputElement>)=>setChallenges(old=>({...old,email:{...old.email,code:e.target.value.replace(/\D/g,"").slice(0,6)}}))})),h("button",{className:"otp-btn",type:"button",disabled:busy||done||challenges.email.retryAt>now,onClick:()=>void send("email")},otpLabel("email"))),otpNotice("email")),
+email.trim() && h("div",{className:"form-group full"},h("label",{},"OTP Verification (Email) ",h("span",{},"*")),h("div",{className:"otp-wrap"},h("div",{className:"input-box"},h("i",{className:"fa-solid fa-shield-halved"}),h("input",{id:"txtEmailOTP",type:"text",placeholder:"Enter OTP",maxLength:6,inputMode:"numeric",autoComplete:"one-time-code",value:challenges.email.code,disabled:busy||done||challenges.email.verified,onChange:(e:React.ChangeEvent<HTMLInputElement>)=>editOtp("email",e.target.value)})),h("button",{className:"otp-btn",type:"button",disabled:busy||done||challenges.email.verified||challenges.email.verifying||challenges.email.retryAt>now,onClick:()=>void send("email")},otpLabel("email"))),otpNotice("email")),
 h("div",{"className": "form-row"} ,
 h("div",{"className": "form-group"} ,
 h("label",{} ,

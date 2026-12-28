@@ -34833,3 +34833,23 @@ footer css */
 
 
 
+
+/* Responsive fix: keep the news ARTICLE badge on one line on narrow screens. */
+.digital-news-item .news-info > .news-category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  padding: 5px 11px;
+  line-height: 1.2;
+}
+@media (max-width: 575.98px) {
+  .digital-news-item { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .digital-news-item .news-thumb { width: 100%; max-width: 115px; }
+  .digital-news-item .news-info { min-width: 0; width: 100%; }
+  .digital-news-item .article-meta { flex-wrap: wrap; gap: 10px; }
+}

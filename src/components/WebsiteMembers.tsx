@@ -22,7 +22,7 @@ export function GoverningMembers(){
   const {data,error}=useMembers('GOVERNING');const items=data?.items??[];
   return <section className="leadership-section"><div className="leadership-container"><div className="leaders-grid website-member-content">
     <State error={error} loading={!data} empty={!items.length}/>
-    {rows(items,[2,3],5).map((group,i)=><div key={i} className={`leaders-row ${i===0?'row-two':i===1?'row-three':group.length===1?'row-one':'row-five'}`}>
+    {rows(items,[2,4],5).map((group,i)=><div key={i} className={`leaders-row ${i===0?'row-two':i===1?'row-four':group.length===1?'row-one':'row-five'}`}>
       {group.map(m=><div className="leader-card" key={m.id}><div className="leader-image"><Photo member={m}/></div><div className="leader-content"><h3>{m.name}</h3><div className="leader-divider"/><p>{m.designation}</p></div></div>)}
     </div>)}
   </div></div></section>;

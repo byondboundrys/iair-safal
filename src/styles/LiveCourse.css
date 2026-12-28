@@ -9,7 +9,7 @@
 .live-course-details [id] { scroll-margin-top: 110px; }
 .live-course-details .cdp-tab.active { border-bottom:2px solid var(--cdp-primary); }
 .live-course-details .cdp-tool-logo img { object-fit:contain; }
-.live-course-details .cdp-acc-title { min-width:0; overflow-wrap:anywhere; }
+.live-course-details .cdp-acc-title { min-width:0; overflow-wrap:break-word; word-break:normal; }
 @media(max-width:991.98px) {
  .live-course-details .live-course-banner-space { min-height:0; }
  .live-course-details .cdp-hero .row { min-height:0; }
@@ -50,4 +50,32 @@
    position: static;
    top: auto;
  }
+}
+
+/* Live-course curriculum: give module titles real horizontal space on phones. */
+@media (max-width: 575.98px) {
+ .live-course-details .cdp-accordion .accordion-button {
+   display: grid;
+   grid-template-columns: 34px minmax(0, 1fr) 20px;
+   align-items: center;
+   column-gap: 10px;
+   row-gap: 8px;
+   width: 100%;
+   padding: 14px 12px;
+ }
+ .live-course-details .cdp-accordion .cdp-acc-icon {grid-column:1; grid-row:1 / span 2;}
+ .live-course-details .cdp-accordion .cdp-acc-title {
+   grid-column:2 / 4; grid-row:1;
+   min-width:0; width:100%;
+   white-space:normal; word-break:normal; overflow-wrap:break-word;
+   line-height:1.4; font-size:0.91rem;
+ }
+ .live-course-details .cdp-accordion .cdp-acc-count {
+   grid-column:2; grid-row:2; justify-self:start;
+   margin:0; white-space:nowrap;
+ }
+ .live-course-details .cdp-accordion .accordion-button::after {
+   grid-column:3; grid-row:2; margin:0; justify-self:end;
+ }
+ .live-course-details .cdp-body > .row > [class*="col-"] {min-width:0;}
 }

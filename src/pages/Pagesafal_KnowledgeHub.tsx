@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import routeCss0 from "../styles/Pagesafal_KnowledgeHub.css?inline";
 import { useRouteStyles } from "../components/useRouteStyles";
 import { h } from "../components/element";
@@ -5,6 +6,79 @@ import { h } from "../components/element";
 
 export default function Pagesafal_KnowledgeHub() {
   useRouteStyles([routeCss0]);
+  const sliderRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const slider = sliderRef.current;
+    if (!slider) return;
+    const slides = Array.from(slider.querySelectorAll<HTMLElement>(".featured-news"));
+    const dots = Array.from(slider.querySelectorAll<HTMLElement>(".slider-dots span"));
+    if (!slides.length) return;
+    let current = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.classList.toggle("active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+        slide.querySelectorAll<HTMLAnchorElement>("a").forEach(link => {
+          link.tabIndex = active ? 0 : -1;
+        });
+      });
+      dots.forEach((dot, i) => {
+        const active = i === current;
+        dot.classList.toggle("active", active);
+        dot.setAttribute("aria-current", active ? "true" : "false");
+      });
+    };
+    const stop = () => { if (timer) clearInterval(timer); timer = undefined; };
+    const start = () => {
+      stop();
+      if (!document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        timer = setInterval(() => show(current + 1), 5000);
+      }
+    };
+    const next = () => { show(current + 1); start(); };
+    const prev = () => { show(current - 1); start(); };
+    const nextButton = slider.querySelector<HTMLButtonElement>(".slider-next");
+    const prevButton = slider.querySelector<HTMLButtonElement>(".slider-prev");
+    nextButton?.addEventListener("click", next);
+    prevButton?.addEventListener("click", prev);
+    const dotHandlers = dots.map((dot, index) => {
+      const onClick = () => { show(index); start(); };
+      dot.addEventListener("click", onClick);
+      return onClick;
+    });
+    const onEnter = () => stop();
+    const onLeave = () => start();
+    const onVisibility = () => document.hidden ? stop() : start();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowRight") { event.preventDefault(); next(); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); prev(); }
+    };
+    slider.addEventListener("mouseenter", onEnter);
+    slider.addEventListener("mouseleave", onLeave);
+    slider.addEventListener("focusin", onEnter);
+    slider.addEventListener("focusout", onLeave);
+    slider.addEventListener("keydown", onKeyDown);
+    document.addEventListener("visibilitychange", onVisibility);
+    show(0);
+    start();
+    return () => {
+      stop();
+      nextButton?.removeEventListener("click", next);
+      prevButton?.removeEventListener("click", prev);
+      dots.forEach((dot, i) => dot.removeEventListener("click", dotHandlers[i]));
+      slider.removeEventListener("mouseenter", onEnter);
+      slider.removeEventListener("mouseleave", onLeave);
+      slider.removeEventListener("focusin", onEnter);
+      slider.removeEventListener("focusout", onLeave);
+      slider.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
   return <>
 {h("section",{"className": "hero-section", "style": {"backgroundImage": "url(\"/SAFAL/img/knowledge-hub-img.png\")", "backgroundRepeat": "no-repeat", "backgroundSize": "cover", "backgroundPosition": "100%"}} ,
 h("div",{"className": "hero-bg-grid"}),
@@ -51,11 +125,11 @@ h("a",{"href": "#", "className": "view-all-news", "style": {"opacity": "0"}} ,
 "\r\n                        View All News\r\n                        ",
 h("i",{"className": "fa-solid fa-arrow-right"}))),
 h("div",{"className": "digital-news-grid"} ,
-h("div",{"className": "featured-news-slider"} ,
+h("div",{"className": "featured-news-slider", "ref": sliderRef, "tabIndex": 0, "aria-label": "Featured articles carousel", "role": "region"} ,
 h("article",{"className": "featured-news active"} ,
 h("a",{"href": "https://www.linkedin.com/pulse/inside-ai-transformation-what-means-bqrlf", "target": "_blank", "rel": "noopener noreferrer"} ,
 h("img",{"src": "/SAFAL/img/new-article-post.png", "alt": "AI India", "style": {"width": "100%"}, "loading": "lazy"}))),
-h("article",{"className": "featured-news active"} ,
+h("article",{"className": "featured-news"} ,
 h("a",{"href": "https://www.linkedin.com/pulse/beyond-ai-tools-india-must-teach-strategic-aashish-mittal-rsrzf", "target": "_blank", "rel": "noopener noreferrer"} ,
 h("img",{"src": "/SAFAL/img/article-1.png", "alt": "AI India", "style": {"width": "100%"}, "loading": "lazy"}))),
 h("article",{"className": "featured-news"} ,
@@ -64,12 +138,13 @@ h("img",{"src": "/SAFAL/img/article-2-slide.png", "alt": "AI Education", "style"
 h("article",{"className": "featured-news"} ,
 h("a",{"href": "https://www.linkedin.com/pulse/from-ai-policy-practice-practical-roadmap-government-schools-mittal-rgwyf", "target": "_blank", "rel": "noopener noreferrer"} ,
 h("img",{"src": "/SAFAL/img/article-3%20%283%29.png", "alt": "AI Research", "style": {"width": "100%"}, "loading": "lazy"}))),
-h("button",{"className": "slider-arrow slider-prev", "type": "button"} ,
+h("button",{"className": "slider-arrow slider-prev", "type": "button", "aria-label": "Previous article"} ,
 h("i",{"className": "fa-solid fa-chevron-left"})),
-h("button",{"className": "slider-arrow slider-next", "type": "button"} ,
+h("button",{"className": "slider-arrow slider-next", "type": "button", "aria-label": "Next article"} ,
 h("i",{"className": "fa-solid fa-chevron-right"})),
-h("div",{"className": "slider-dots"} ,
+h("div",{"className": "slider-dots", "aria-label": "Carousel slide indicator"} ,
 h("span",{"className": "active"}),
+h("span",{}),
 h("span",{}),
 h("span",{}))),
 h("div",{"className": "digital-news-list"} ,

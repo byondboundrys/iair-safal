@@ -932,3 +932,18 @@
             overflow-x: hidden;
             scrollbar-width: thin;
         }
+
+/* Wider, more readable cards alongside course filters. */
+.explore-courses .ec-course-grid > .ec-card-col {min-width:0;}
+.explore-courses .ec-card-body {padding:20px; min-width:0;}
+.explore-courses .ec-card-title {font-size:clamp(1rem,1.2vw,1.15rem);line-height:1.45;overflow-wrap:break-word;word-break:normal;}
+.explore-courses .ec-card-desc {font-size:0.875rem;line-height:1.6;}
+.explore-courses .ec-card-image {aspect-ratio: 1.85 / 1;}
+.explore-courses .ec-card-footer {flex-wrap:wrap;align-items:center;gap:12px;}
+.explore-courses .ec-card-price {min-width:0;overflow-wrap:break-word;}
+.explore-courses .ec-view-btn {padding:10px 14px;justify-content:center;min-height:40px;}
+@media(max-width:575.98px) {
+ .explore-courses .ec-card-body {padding:16px;}
+ .explore-courses .ec-card-image {aspect-ratio: 1.65 / 1;}
+ .explore-courses .ec-course-grid > .ec-card-col {width:100%;}
+}
