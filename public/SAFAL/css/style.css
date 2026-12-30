@@ -34853,3 +34853,16 @@ footer css */
   .digital-news-item .news-info { min-width: 0; width: 100%; }
   .digital-news-item .article-meta { flex-wrap: wrap; gap: 10px; }
 }
+
+/* =========================================================
+   MOBILE: compact round icon buttons so the floating actions
+   no longer cover course text and buttons. The labels stay
+   available to screen readers.
+   ========================================================= */
+@media (max-width: 767px) {
+  .iair-floating-actions { right: 12px; bottom: 16px; gap: 10px; }
+  .iair-float-item { min-width: 0; width: 46px; height: 46px; padding: 0; justify-content: center; border-radius: 50%; }
+  .iair-float-icon { width: 46px; height: 46px; flex-basis: 46px; border: 0; background: transparent; border-radius: 50%; font-size: 19px; }
+  .iair-float-text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .iair-float-top { width: 46px; height: 46px; border-radius: 50%; }
+}
