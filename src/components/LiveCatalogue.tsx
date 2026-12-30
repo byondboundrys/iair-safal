@@ -8,6 +8,7 @@ import businessCss from '../styles/Pagesafal_AiforBusinessTrack.css?inline';
 import financeCss from '../styles/Pagesafal_FinanceFintechTrack.css?inline';
 import journalismCss from '../styles/Pagesafal_CommunicationJournalismTrack.css?inline';
 import adjustments from '../styles/LiveCourse.css?inline';
+import { CourseDetailSkeleton } from './Skeletons';
 
 const banners: Record<string,string> = {
  business:'business-management-banner-hero.png', finance:'FINANCE-FINTECH-banner-hero.png',
@@ -37,7 +38,8 @@ export function LiveCourse(){
  const {slug=''}=useParams();
  const {data,error}=usePublicData<PublicDetail>('courses/'+encodeURIComponent(slug));
  useRouteStyles([{business:businessCss,finance:financeCss,journalism:journalismCss}[data?.stream as 'business'|'finance'|'journalism']??originalCss,adjustments]);
- if(error||!data)return <div className="container py-5"><p role={error?'alert':'status'}>{error??'Loading course…'}</p><Link to={catalogue}>Explore AI Courses</Link></div>;
+ if(!data&&!error)return <CourseDetailSkeleton/>;
+ if(error||!data)return <div className="container py-5"><p role="alert">{error}</p><Link to={catalogue}>Explore AI Courses</Link></div>;
  return <CourseDetails key={data.id} c={data}/>;
 }
 function CourseDetails({c}:{c:PublicDetail}){
@@ -47,6 +49,7 @@ function CourseDetails({c}:{c:PublicDetail}){
  const overview=landing.overview||c.description;
  const modules=c.modules??[];
  const tools=c.tools??[];
+ const team=c.team??[];
  const experiences=landing.experience??[];
  const audience=landing.audience??[];
  const outcomes=landing.outcomes??[];
@@ -57,7 +60,7 @@ function CourseDetails({c}:{c:PublicDetail}){
  const registration='/registration/student?course='+encodeURIComponent(c.id);
  const image=c.thumbnailUrl;
  const banner=banners[stream];
- const tabs=[{id:'overview',label:'Overview'},...(modules.length?[{id:'curriculum',label:'Curriculum'},{id:'learn',label:'Your AI Learning Journey'}]:[]),...(tools.length?[{id:'faculty',label:'Tools'}]:[]),{id:'reviews',label:'Certificate'}];
+ const tabs=[{id:'overview',label:'Overview'},...(modules.length?[{id:'curriculum',label:'Curriculum'},{id:'learn',label:'Your AI Learning Journey'}]:[]),...(team.length?[{id:'team',label:'Faculty'}]:[]),...(tools.length?[{id:'tools',label:'Tools'}]:[]),{id:'reviews',label:'Certificate'}];
  const enroll=<Link className="btn cdp-btn-primary btn-ripple" to={registration}>Enroll Now</Link>;
  const title=c.title.match(/^(AI for\s+)(.*)$/i);
  return <div className="course-details-page live-course-details">
@@ -88,6 +91,7 @@ function CourseDetails({c}:{c:PublicDetail}){
      {tabs.map(t=><li key={t.id}><a href={'#'+t.id} className={'cdp-tab'+(active===t.id?' active':'')} onClick={e=>{e.preventDefault();setActive(t.id);document.getElementById(t.id)?.scrollIntoView({behavior:'smooth',block:'start'});}}>{t.label}</a></li>)}
     </ul></nav>
     <section id="overview" className="cdp-section reveal-on-scroll is-visible"><h2 className="cdp-section-title">Overview</h2>{overview?<p className="cdp-section-text">{overview}</p>:<p>Course overview will be updated.</p>}</section>
+    {!!team.length&&<section id="team" className="cdp-section live-course-team"><h2 className="cdp-section-title">Meet Your Faculty</h2><div className="live-team-grid">{team.map(p=><article className="live-team-card" key={p.id}><div className="live-team-photo">{p.photoUrl?<img src={p.photoUrl} alt={p.name} loading="lazy"/>:<Icon name="bi-person"/>}</div><div className="live-team-info"><h3>{p.name}</h3><span className="live-team-role">{p.role}</span>{p.designation&&<p>{p.designation}</p>}{(p.specialization||p.experienceYears)&&<p className="live-team-meta">{[p.specialization,p.experienceYears?p.experienceYears+'+ years experience':null].filter(Boolean).join(' · ')}</p>}</div></article>)}</div></section>}
     {!!experiences.length&&<section className="cdp-experience-section"><div className="cdp-experience-card"><h2 className="cdp-experience-title">What Will You Experience</h2><div className="cdp-experience-grid">
      {experiences.map((x,i)=><div className="cdp-experience-item" key={i}><div className="cdp-experience-icon"><Icon name={icons[i%icons.length]}/></div><div className="cdp-experience-content"><div className="cdp-experience-value">{x.value}</div><p className="live-course-experience-label">{x.title}</p>{x.text&&<p>{x.text}</p>}</div></div>)}
     </div></div></section>}
@@ -103,7 +107,7 @@ function CourseDetails({c}:{c:PublicDetail}){
    <aside className="col-lg-4"><div className="cdp-sidebar" id="cdpSidebar">
     <div className="cdp-card cdp-price-card"><div className="cdp-price">{fee}{paid?' + GST':''}</div><p className="cdp-price-note">Program Fee</p><Link className="btn cdp-btn-primary w-100 btn-ripple" to={registration}>Enroll Now</Link><a className="btn cdp-btn-outline w-100 btn-ripple" href={advisorUrl} target="_blank" rel="noopener noreferrer"><Icon name="bi-headset"/> Talk to Advisor</a></div>
     {!!outcomes.length&&<section className="cdp-benefits-section"><div className="cdp-benefits-card"><h2 className="cdp-benefits-title">Course Benefits</h2><ul className="cdp-benefits-list-custom">{outcomes.map((x,i)=><li key={i}><span className="cdp-benefit-check"><Icon name="bi-check"/></span><span>{x}</span></li>)}</ul></div></section>}
-    {!!tools.length&&<div className="cdp-card cdp-tools-card" id="faculty"><h3 className="cdp-card-heading">Tools You'll Master</h3><div className="cdp-tools-grid">{tools.map(t=><div className="cdp-tool" key={t.id}><div className="cdp-tool-logo">{t.iconUrl?<img src={t.iconUrl} alt="" loading="lazy"/>:<Icon name="bi-tools"/>}</div><span>{t.name}</span></div>)}</div></div>}
+    {!!tools.length&&<div className="cdp-card cdp-tools-card" id="tools"><h3 className="cdp-card-heading">Tools You'll Master</h3><div className="cdp-tools-grid">{tools.map(t=><div className="cdp-tool" key={t.id}><div className="cdp-tool-logo">{t.iconUrl?<img src={t.iconUrl} alt="" loading="lazy"/>:<Icon name="bi-tools"/>}</div><span>{t.name}</span></div>)}</div></div>}
     <div className="cdp-card cdp-cert-card mt-2" id="reviews"><h3 className="cdp-card-heading">Sample Certificate</h3><div className="cdp-cert-frame"><img src="/SAFAL/img/certificate.png" alt="Sample IAIR certificate" loading="lazy"/></div></div>
     <div className="cdp-card cdp-fee-card mt-2"><h3 className="cdp-fee-title">Program Fee</h3><div className="cdp-fee-price">{fee}{paid&&<span> + GST</span>}</div>
      {paid&&<div className="cdp-secure-box"><div className="cdp-secure-heading"><Icon name="bi-shield-check"/><span>Secure Payment</span></div><div className="cdp-payment-logos"><div className="cdp-payment-logo visa">VISA</div><div className="cdp-payment-logo mastercard"><span className="mastercard-circle red"/><span className="mastercard-circle yellow"/></div><div className="cdp-payment-logo rupay">RuPay</div></div><p className="cdp-payment-powered">Powered by secure payment gateway</p></div>}

@@ -6,6 +6,8 @@ export interface PublicDetail extends PublicCourse {
  landing:{overview:string|null;audience:string[];outcomes:string[];experience:{title:string;value:string;text:string|null}[]};
  modules:{title:string;description:string|null;lessons:{title:string}[]}[];
  tools:{id:string;name:string;iconUrl:string|null}[];
+ /** Course lead and the teachers of open batches (public fields only). */
+ team?:{id:string;name:string;role:string;designation:string|null;specialization:string|null;experienceYears:number|null;photoUrl:string|null}[];
 }
 const base=(import.meta.env.VITE_WEBSITE_API_BASE||'').replace(/\/+$/,'');
 export async function publicGet<T>(path:string,signal:AbortSignal):Promise<T>{

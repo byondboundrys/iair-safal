@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { PopularSkeleton } from './Skeletons';
 import { duration, usePublicData, type PublicCourse } from '../services/publicCatalogue';
 import { streamLabels, streamGlyphs } from '../data/courses';
 
@@ -20,7 +21,7 @@ export default function PopularCourses(){
     <div><h2 className="section-title">Popular AI Courses</h2><p className="section-subtitle">Explore programmes available for enrolment.</p></div>
     <Link to={catalogue} className="btn btn-outline-view" style={{position:'relative',top:'-13px'}}>View All Courses <i className="bi bi-arrow-right ms-1"/></Link>
    </div>
-   {error?<p role="alert">{error}</p>:!data?<p role="status">Loading courses…</p>:items.length===0?<p role="status">No courses are currently published.</p>:
+   {error?<p role="alert">{error}</p>:!data?<PopularSkeleton/>:items.length===0?<p role="status">No courses are currently published.</p>:
     <div className="row g-4">{items.map(c=>{
      const stream=c.stream??'';
      const style=styles[stream];
@@ -33,7 +34,7 @@ export default function PopularCourses(){
        <div className="course-body" style={{flex:1,display:'flex',flexDirection:'column'}}>
         <span className="course-category" style={{color:style?.color??'#5689c7'}}>{style?.label??streamLabels[stream]??(stream||'AI Course')}</span>
         <h3 className="course-title"><Link to={path} style={{color:'inherit',textDecoration:'none'}}>{c.title}</Link></h3>
-        <div className="course-meta" style={{marginTop:'auto'}}><span><i className="bi bi-clock"/> {duration(c)}</span></div>
+        <div className="course-meta" style={{marginTop:'auto',display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}><span><i className="bi bi-clock"/> {duration(c)}</span>{c.websiteFeePaise===0&&<span className="badge rounded-pill" style={{background:'#e7f6ec',color:'#1e7a3c',fontWeight:600}}>Free</span>}</div>
         <Link to={'/registration/student?course='+encodeURIComponent(c.id)} className="btn btn-enroll-card w-100">Enroll Now</Link>
        </div>
       </div>
