@@ -1,6 +1,8 @@
 import { h } from "../components/element";
+import { useLeadForms } from "./useLeadForms";
 
 export default function SharedDialogs() {
+  useLeadForms();
   return <>
 {h("div",{"className": "modal fade", "id": "brochureModal", "tabIndex": "-1", "aria-labelledby": "brochureModalLabel", "aria-hidden": "true"} ,
 h("div",{"className": "modal-dialog modal-dialog-centered"} ,
@@ -14,8 +16,9 @@ h("p",{} ,
 h("button",{"type": "button", "className": "brochure-close", "data-bs-dismiss": "modal", "aria-label": "Close"} ,
 h("i",{"className": "bi bi-x-lg"}))),
 h("div",{"className": "brochure-modal-body"} ,
-h("form",{"id": "brochureForm"} ,
+h("form",{"id": "brochureForm", "data-live-enquiry": "true"} ,
 h("input",{"type": "hidden", "id": "brochureCourse", "name": "CourseName"}),
+h("input",{"type": "hidden", "id": "brochureCourseId", "name": "CourseId"}),
 h("input",{"type": "hidden", "id": "brochurePdf", "name": "PdfPath"}),
 h("div",{"className": "brochure-form-group"} ,
 h("label",{"htmlFor": "brochureName"} ,
@@ -35,6 +38,7 @@ h("label",{"htmlFor": "brochureEmail"} ,
 h("div",{"className": "brochure-input"} ,
 h("i",{"className": "bi bi-envelope"}),
 h("input",{"type": "email", "id": "brochureEmail", "name": "email", "placeholder": "Enter your email", "autoComplete": "email", "required": true}))),
+h("div",{"id": "brochureMessage", "className": "alert", "style": {"display": "none", "fontSize": "13px", "margin": "0 0 12px"}}),
 h("button",{"type": "submit", "className": "brochure-download-btn"} ,
 h("span",{} ,
 "\n                                Download Brochure\n                            "),
@@ -49,7 +53,7 @@ h("h2",{} ,
 "Enquire Now"),
 h("p",{} ,
 "\n                    Fill out the form below and our team will contact you soon.\n                ")),
-h("form",{"id": "enrollForm"} ,
+h("form",{"id": "enrollForm", "data-live-enquiry": "true"} ,
 h("div",{"className": "enroll-form-row"} ,
 h("div",{"className": "enroll-field"} ,
 h("input",{"type": "text", "name": "Name", "placeholder": "Your Name", "max": "100", "required": true})),

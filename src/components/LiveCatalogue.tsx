@@ -79,7 +79,7 @@ function CourseDetails({c}:{c:PublicDetail}){
       {tools.length>0&&<li><span className="cdp-feature-icon"><Icon name="bi-tools"/></span><span>{tools.length} Tools<br/><small>Learning Resources</small></span></li>}
      </ul>
      <div className="cdp-hero-actions reveal-up delay-4">{enroll}
-      <button type="button" className="btn cdp-btn-outline-light btn-ripple" data-bs-toggle="modal" data-bs-target="#brochureModal" data-course={c.title}>Download Brochure <Icon name="bi-download"/></button>
+      <button type="button" className="btn cdp-btn-outline-light btn-ripple" data-bs-toggle="modal" data-bs-target="#brochureModal" data-course={c.title} data-course-id={c.id}>Download Brochure <Icon name="bi-download"/></button>
      </div>
     </div>
     <div className="col-lg-5 live-course-hero-media"><div className="cdp-hero-media">{image?<img className="cdp-hero-img" src={image} alt={c.title} loading="eager"/>:<div className="live-course-banner-space" aria-hidden="true"/>}</div></div>
