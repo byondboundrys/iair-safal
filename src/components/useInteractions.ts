@@ -39,7 +39,7 @@ export function useInteractions(){const navigate=useNavigate();useEffect(()=>{
     menu?.classList.remove('show');
     document.querySelector('.navbar-toggler')?.setAttribute('aria-expanded','false');
   }
-  if(t.id==='iairBackToTop'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return;}
+  if(t.id==='iairBackToTop')return; // FloatingActions scrolls up or down itself.
   if(t.id==='aboutIAIRDropdown'){e.preventDefault();const menu=byId('aboutIAIRMenu');const open=menu?.classList.toggle('dropdown-open');t.setAttribute('aria-expanded',String(!!open));return;}
   if(t.classList.contains('discipline-tab')){e.preventDefault();document.querySelectorAll('.discipline-tab').forEach(x=>x.classList.toggle('active',x===t));document.querySelectorAll('.discipline-content').forEach(x=>x.classList.toggle('active-content',x.id===t.dataset.target));byId(t.dataset.target??'')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(t.classList.contains('ec-accordion-toggle')){const panel=byId(t.dataset.target??'');if(panel)panel.hidden=!panel.hidden;return;}
