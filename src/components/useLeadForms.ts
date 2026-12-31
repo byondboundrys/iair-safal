@@ -78,15 +78,24 @@ export function useLeadForms(){
         if(label)label.textContent='Please wait…';
         show(box,'');
         try{
-          const result=await post<{submitted:boolean;url:string|null;fileName:string|null}>(`/v1/website/courses/${encodeURIComponent(id)}/brochure`,data,controller.signal);
+          const result=await post<{submitted:boolean;url:string|null;fileName:string|null;emailSent?:boolean}>(`/v1/website/courses/${encodeURIComponent(id)}/brochure`,data,controller.signal);
+          const mailed=result.emailSent?` We have also emailed the brochure link to ${data.email} (valid for 30 days).`:'';
           if(result.url){
             const a=document.createElement('a');
             a.href=result.url;a.rel='noopener';
             if(result.fileName)a.download=result.fileName;
             document.body.appendChild(a);a.click();a.remove();
-            show(box,'Thank you! Your brochure download has started.',true);
+            show(box,'Thank you! Your brochure download has started.'+mailed,true);
+            // Some phones block automatic downloads: give a visible link as well.
+            const again=document.createElement('a');
+            again.href=result.url;again.rel='noopener';again.className='brochure-download-link';again.style.cssText='display:inline-block;margin-top:6px;font-weight:600;text-decoration:underline;color:inherit';
+            if(result.fileName)again.download=result.fileName;
+            again.textContent='Download did not start? Tap here.';
+            box?.append(document.createElement('br'),again);
           }else{
-            show(box,'Thank you! The brochure will be shared with you on your email shortly.',true);
+            show(box,result.emailSent
+              ?`Thank you! We have emailed you at ${data.email}. Our team will share the brochure with you shortly.`
+              :'Thank you! Our team will share the brochure with you on your email shortly.',true);
           }
           brochure.reset();
         }catch(error){if(!controller.signal.aborted)show(box,error instanceof Error?error.message:'Something went wrong. Please try again.');}

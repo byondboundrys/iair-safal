@@ -1487,27 +1487,36 @@ background: linear-gradient(90deg,
     }
 
     .cta-content h2 {
-        font-size: 34px;
+        font-size: 20px;
     }
 
     .cta-content p {
-        font-size: 17px;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .cta-container {
+        gap: 14px;
     }
 
     .cta-boxes {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
     }
 
     .cta-card {
-        height: 80px;
+        height: 64px;
+        border-radius: 14px;
     }
 
     .cta-card i {
-        font-size: 25px;
+        font-size: 20px;
+        margin-bottom: 3px;
     }
 
     .cta-card h4 {
-        font-size: 15px;
+        font-size: 13px;
+        margin: 0;
     }
 
         .footer-bottom p {

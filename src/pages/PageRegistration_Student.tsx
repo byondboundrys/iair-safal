@@ -17,6 +17,36 @@ type Challenge={target:string;code:string;retryAt:number;notice:string;failed?:b
 type Quote={basePaise:number;discountPaise:number;netPaise:number;gstPaise:number;totalPaise:number};
 const money=(v:number|undefined)=>v===undefined?'—':(v/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const empty=():Challenge=>({target:'',code:'',retryAt:0,notice:''});
+type Field='name'|'mobile'|'mobileOtp'|'email'|'emailOtp'|'course'|'captcha';
+const FIELD_ORDER:Field[]=['name','mobile','mobileOtp','email','emailOtp','course','captcha'];
+const FIELD_INPUT:Record<Field,string>={name:'txtName',mobile:'txtMobile',mobileOtp:'txtOTP',email:'txtEmail',emailOtp:'txtEmailOTP',course:'ddlCourse',captcha:'txtCaptcha'};
+const NAME_PATTERN=/^[\p{L}][\p{L}\s.'-]*$/u;
+function nameError(value:string){
+  const v=value.trim().replace(/\s+/g,' ');
+  if(!v)return 'Enter your full name.';
+  if(v.length<2||v.length>100)return 'Name must be 2 to 100 characters.';
+  if(!NAME_PATTERN.test(v))return 'Use letters, spaces, dots, apostrophes or hyphens only.';
+  return '';
+}
+function mobileError(value:string){
+  if(!value)return 'Enter your mobile number.';
+  if(value.length!==10)return `Mobile number must be 10 digits (${value.length} entered).`;
+  if(!/^[6-9]/.test(value))return 'Indian mobile numbers start with 6, 7, 8 or 9.';
+  return '';
+}
+function emailError(value:string){
+  const v=value.trim();
+  if(!v)return 'Enter your email address.';
+  if(v.length>320||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'Enter a valid email address, e.g. name@example.com.';
+  return '';
+}
+function otpError(c:Challenge,where:string){
+  if(c.verified||c.verifying)return '';
+  if(!c.target)return `Tap Send OTP to verify your ${where}.`;
+  if(c.failed&&c.notice)return '';// the OTP notice already explains the problem
+  if(c.code.length<6)return `Enter the 6-digit OTP sent to your ${where}.`;
+  return `Your ${where} OTP is not verified yet.`;
+}
 export default function PageRegistration_Student(){
   useRouteStyles([routeCss0, routeCss1, studentLayoutCss,welcomeCss]);
   const [name,setName]=useState('');
@@ -30,6 +60,8 @@ export default function PageRegistration_Student(){
   const [registering,setRegistering]=useState(false);
   const [confirmation,setConfirmation]=useState<{courseName?:string;batchName?:string;emailSent?:boolean}|null>(null);
   const locked=useRef(false);
+  const [touched,setTouched]=useState<Partial<Record<Field,boolean>>>({});
+  const touch=(field:Field)=>setTouched(old=>old[field]?old:{...old,[field]:true});
   useEffect(()=>{if(payment){setCourseId(payment.courseId||'');setDone(true);setEnrollmentStatus('PAYMENT_REQUIRED');}},[]);
   async function pay(intent:PaymentIntent,checkOnly=false){
     try{
@@ -100,6 +132,8 @@ export default function PageRegistration_Student(){
   }
   async function send(channel:OtpChannel){
     if(locked.current || challenges[channel].retryAt>Date.now())return;
+    touch(channel);
+    if(channel==='mobile'?mobileError(mobile):emailError(email)){document.getElementById(FIELD_INPUT[channel])?.focus();return;}
     locked.current=true;setBusy(true);setError('');
     try{
       const destination=target(channel);
@@ -148,16 +182,24 @@ export default function PageRegistration_Student(){
   }
   async function submitAccount(){
     if(locked.current||done)return;
+    const invalid=FIELD_ORDER.filter(f=>errors[f]);
+    if(invalid.length){
+      setTouched(Object.fromEntries(FIELD_ORDER.map(f=>[f,true])));
+      setError(invalid.length===1?'Please correct the highlighted field.':`Please correct the ${invalid.length} highlighted fields.`);
+      const el=document.getElementById(FIELD_INPUT[invalid[0]]) as HTMLInputElement|null;
+      if(el&&!el.disabled)el.focus();else el?.closest('.form-group')?.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
     locked.current=true;setBusy(true);setError('');
     let submitted=false;
     try{
       const e=target('email'),m=target('mobile');
-      if(name.trim().length<2)throw new Error('Enter your full name.');
+      if(nameError(name))throw new Error(nameError(name));
       if(challenges.email.target!==e || challenges.mobile.target!==m || !challenges.email.verified || !challenges.mobile.verified)throw new Error('Verify both email and mobile OTPs before continuing.');
       if(!captcha||!/^\d{5}$/.test(captchaAnswer))throw new Error('Enter the five-digit CAPTCHA.');
       if(!courseId||!selected||!quote||quoteBusy)throw new Error('Select a course and wait for the fee to load.');
       submitted=true;setRegistering(true);
-      const result=await completeRegistration({courseId,fullName:name.trim(),email:e,mobile:m,emailCode:challenges.email.code,mobileCode:challenges.mobile.code,captchaId:captcha.id,captchaAnswer,coupon:appliedCoupon,expectedTotalPaise:quote.totalPaise});
+      const result=await completeRegistration({courseId,fullName:name.trim().replace(/\s+/g,' '),email:e,mobile:m,emailCode:challenges.email.code,mobileCode:challenges.mobile.code,captchaId:captcha.id,captchaAnswer,coupon:appliedCoupon,expectedTotalPaise:quote.totalPaise});
       setRegistering(false);setConfirmation(result.enrollmentStatus==='ENROLLED'?{courseName:result.courseName,batchName:result.batchName,emailSent:result.emailSent}:null);
       setEnrollmentStatus(result.enrollmentStatus);
       setCaptcha(null);setCaptchaAnswer('');
@@ -166,6 +208,19 @@ export default function PageRegistration_Student(){
     }catch(e){setError(e instanceof Error?e.message:'Registration failed.');if(submitted)void refreshCaptcha();}
     finally{setRegistering(false);locked.current=false;setBusy(false);}
   }
+  const errors:Partial<Record<Field,string>>=done?{}:{
+    name:nameError(name),
+    mobile:mobileError(mobile),
+    mobileOtp:mobileError(mobile)?'':otpError(challenges.mobile,'mobile number'),
+    email:emailError(email),
+    emailOtp:emailError(email)?'':otpError(challenges.email,'email'),
+    course:!courseId?'Select a course.':!quoteBusy&&!quote&&catalogue.data?'The fee for this course is unavailable. Please choose another course.':'',
+    captcha:captchaBusy?'':!captcha?'CAPTCHA did not load. Tap the refresh button.':!/^\d{5}$/.test(captchaAnswer)?'Enter the 5 digits shown in the image.':'',
+  };
+  const shown=(f:Field)=>touched[f]?errors[f]||'':'';
+  const boxClass=(f:Field,extra='')=>`input-box${extra}${shown(f)?' has-error':''}`;
+  const aria=(f:Field)=>shown(f)?{'aria-invalid':true,'aria-describedby':'err-'+f}:{};
+  const fieldError=(f:Field)=>shown(f)?h('p',{className:'field-error',id:'err-'+f,role:'alert'},shown(f)):null;
   function otpLabel(channel:OtpChannel){const c=challenges[channel],s=Math.max(0,Math.ceil((c.retryAt-now)/1000));if(c.verified)return '✓ Verified';if(c.verifying)return 'Verifying…';return s>0?`Resend in ${s}s`:c.target?"Resend OTP":"Send OTP";}
   return <>
 {registering&&<div className="safal-welcome-overlay" role="status" aria-live="polite"><div className="safal-welcome-panel"><div className="safal-welcome-spinner"/><h2>Completing your registration</h2><p>Please keep this page open while we verify your registration.</p></div></div>}
@@ -190,48 +245,49 @@ h("label",{} ,
 "\r\n                                    Full Name ",
 h("span",{} ,
 "*")),
-h("div",{"className": "input-box"} ,
+h("div",{"className": boxClass('name')} ,
 h("i",{"className": "fa-regular fa-user"}),
-h("input",{"type": "text", "placeholder": "Enter your full name", "id": "txtName", value:name, disabled:busy||done, onChange:(e:React.ChangeEvent<HTMLInputElement>)=>setName(e.target.value)}))),
+h("input",{"type": "text", "placeholder": "Enter your full name", "id": "txtName", autoComplete:"name", maxLength:100, ...aria('name'), value:name, disabled:busy||done, onBlur:()=>touch('name'), onChange:(e:React.ChangeEvent<HTMLInputElement>)=>{setName(e.target.value);setError('');}})),fieldError('name')),
 h("div",{"className": "form-group"} ,
 h("label",{} ,
 "\r\n                                    Mobile Number ",
 h("span",{} ,
 "*")),
-h("div",{"className": "input-box"} ,
+h("div",{"className": boxClass('mobile')} ,
 h("i",{"className": "fa-solid fa-phone"}),
-h("input",{"type": "tel", "placeholder": "Enter mobile number", "id": "txtMobile", value:mobile, disabled:busy||done, onChange:(e:React.ChangeEvent<HTMLInputElement>)=>change("mobile",e.target.value), "maxLength": "10", "inputMode": "numeric"})))),
+h("span",{className:"mobile-prefix","aria-hidden":true},"+91"),
+h("input",{"type": "tel", "placeholder": "Mobile number", "id": "txtMobile", autoComplete:"tel-national", ...aria('mobile'), value:mobile, disabled:busy||done, onBlur:()=>touch('mobile'), onChange:(e:React.ChangeEvent<HTMLInputElement>)=>change("mobile",e.target.value), "maxLength": "10", "inputMode": "numeric"})),fieldError('mobile'))),
 h("div",{"className": "form-group full"} ,
 h("label",{} ,
 "\r\n                                OTP Verification (Mobile) ",
 h("span",{} ,
 "*")),
 h("div",{"className": "otp-wrap"} ,
-h("div",{"className": "input-box"} ,
+h("div",{"className": boxClass('mobileOtp')} ,
 h("i",{"className": "fa-solid fa-shield-halved"}),
-h("input",{"type": "text", "placeholder": "Enter OTP", "id": "txtOTP", value:challenges.mobile.code, disabled:busy||done||challenges.mobile.verified, onChange:(e:React.ChangeEvent<HTMLInputElement>)=>editOtp("mobile",e.target.value), "maxLength": "6", "inputMode": "numeric"})),
+h("input",{"type": "text", "placeholder": "6-digit OTP", "id": "txtOTP", autoComplete:"one-time-code", ...aria('mobileOtp'), value:challenges.mobile.code, disabled:busy||done||challenges.mobile.verified, onChange:(e:React.ChangeEvent<HTMLInputElement>)=>editOtp("mobile",e.target.value), "maxLength": "6", "inputMode": "numeric"})),
 h("button",{"className": challenges.mobile.verified ? "otp-btn is-verified" : "otp-btn", "id": "btnOtp", "type": "button", disabled:busy||done||challenges.mobile.verified||challenges.mobile.verifying||challenges.mobile.retryAt>now, onClick:()=>void send("mobile")} ,
-otpLabel("mobile"))),otpNotice("mobile")),
+otpLabel("mobile"))),otpNotice("mobile"),fieldError('mobileOtp')),
 h("div",{"className": "form-group full"} ,
 h("label",{} ,
 "\r\n                                Email ID ",
 h("span",{} ,
 "*")),
-h("div",{"className": "input-box"} ,
+h("div",{"className": boxClass('email')} ,
 h("i",{"className": "fa-regular fa-envelope"}),
-h("input",{"type": "email", "placeholder": "Enter your email address", "id": "txtEmail", value:email, disabled:busy||done, onChange:(e:React.ChangeEvent<HTMLInputElement>)=>change("email",e.target.value)}))),
-email.trim() && h("div",{className:"form-group full"},h("label",{},"OTP Verification (Email) ",h("span",{},"*")),h("div",{className:"otp-wrap"},h("div",{className:"input-box"},h("i",{className:"fa-solid fa-shield-halved"}),h("input",{id:"txtEmailOTP",type:"text",placeholder:"Enter OTP",maxLength:6,inputMode:"numeric",autoComplete:"one-time-code",value:challenges.email.code,disabled:busy||done||challenges.email.verified,onChange:(e:React.ChangeEvent<HTMLInputElement>)=>editOtp("email",e.target.value)})),h("button",{className:"otp-btn",type:"button",disabled:busy||done||challenges.email.verified||challenges.email.verifying||challenges.email.retryAt>now,onClick:()=>void send("email")},otpLabel("email"))),otpNotice("email")),
+h("input",{"type": "email", "placeholder": "Enter your email address", "id": "txtEmail", autoComplete:"email", maxLength:320, ...aria('email'), value:email, disabled:busy||done, onBlur:()=>touch('email'), onChange:(e:React.ChangeEvent<HTMLInputElement>)=>change("email",e.target.value)})),fieldError('email')),
+email.trim() && h("div",{className:"form-group full"},h("label",{},"OTP Verification (Email) ",h("span",{},"*")),h("div",{className:"otp-wrap"},h("div",{className:boxClass('emailOtp')},h("i",{className:"fa-solid fa-shield-halved"}),h("input",{id:"txtEmailOTP",type:"text",placeholder:"6-digit OTP",...aria('emailOtp'),maxLength:6,inputMode:"numeric",autoComplete:"one-time-code",value:challenges.email.code,disabled:busy||done||challenges.email.verified,onChange:(e:React.ChangeEvent<HTMLInputElement>)=>editOtp("email",e.target.value)})),h("button",{className:"otp-btn",type:"button",disabled:busy||done||challenges.email.verified||challenges.email.verifying||challenges.email.retryAt>now,onClick:()=>void send("email")},otpLabel("email"))),otpNotice("email"),fieldError('emailOtp')),
 h("div",{"className": "form-row"} ,
 h("div",{"className": "form-group"} ,
 h("label",{} ,
 "\r\n                                    Select Course ",
 h("span",{} ,
 "*")),
-h("div",{"className": "input-box"} ,
+h("div",{"className": boxClass('course')} ,
 h("i",{"className": "fa-solid fa-book-open"}),
-h("select",{"id": "ddlCourse",value:courseId,disabled:busy||done||!catalogue.data,onChange:(e:React.ChangeEvent<HTMLSelectElement>)=>chooseCourse(e.target.value)} ,
+h("select",{"id": "ddlCourse",...aria('course'),onBlur:()=>touch('course'),value:courseId,disabled:busy||done||!catalogue.data,onChange:(e:React.ChangeEvent<HTMLSelectElement>)=>{chooseCourse(e.target.value);touch('course');setError('');}} ,
 h("option",{"value": ""} ,
-"\r\n                                            Select course\r\n                                        "),...(catalogue.data?.items??[]).map(c=>h("option",{key:c.id,value:c.id},c.title)))),catalogue.error&&h("p",{role:"alert",style:{fontSize:"12px",color:"#b91c1c"}},catalogue.error)),
+"\r\n                                            Select course\r\n                                        "),...(catalogue.data?.items??[]).map(c=>h("option",{key:c.id,value:c.id},c.title)))),catalogue.error?h("p",{className:"field-error",role:"alert"},catalogue.error):fieldError('course')),
 h("div",{"className": "form-group"} ,
 h("label",{} ,
 "\r\n                                    Course Fee ",
@@ -257,12 +313,12 @@ h("div",{"className": "captcha-wrap"} ,
 h("div",{"className": "captcha-code", "id": "captchaCode"},captcha?h("img",{src:captcha.image,alt:"Five-digit CAPTCHA",style:{width:"100%",height:"auto",maxHeight:"42px",objectFit:"contain"}}):h("span",{style:{fontSize:"11px",letterSpacing:"normal"}},captchaBusy?"Loading…":"Refresh code")),
 h("button",{"type": "button", "className": "captcha-refresh", "id": "btnRefreshCaptcha", "title": "Refresh Captcha", disabled:busy||done||captchaBusy,onClick:()=>void refreshCaptcha()} ,
 h("i",{"className": "fa-solid fa-rotate"})),
-h("div",{"className": "input-box captcha-input"} ,
+h("div",{"className": boxClass('captcha',' captcha-input')} ,
 h("i",{"className": "fa-solid fa-shield-halved"}),
-h("input",{"type": "text", "id": "txtCaptcha", "placeholder": "Enter captcha", "autoComplete": "off",value:captchaAnswer,disabled:busy||done||!captcha,maxLength:5,inputMode:"numeric",onChange:(e:React.ChangeEvent<HTMLInputElement>)=>setCaptchaAnswer(e.target.value.replace(/\D/g,"").slice(0,5))}))),
-h("span",{"id": "captchaMsg",role:"status",style:{fontSize:"12px",color:"#b91c1c"}},captchaError)),
+h("input",{"type": "text", "id": "txtCaptcha", "placeholder": "5 digits", "autoComplete": "off",...aria('captcha'),onBlur:()=>touch('captcha'),value:captchaAnswer,disabled:busy||done||!captcha,maxLength:5,inputMode:"numeric",onChange:(e:React.ChangeEvent<HTMLInputElement>)=>{setCaptchaAnswer(e.target.value.replace(/\D/g,"").slice(0,5));setError('');}}))),
+captchaError?h("p",{"id": "captchaMsg",className:"field-error",role:"alert"},captchaError):fieldError('captcha')),
 h("span",{"id": "spnCouponMsg",role:"status",style:{fontSize:"12px",color:couponError?"#b91c1c":"#475569"}},couponError||(appliedCoupon&&quote?`Coupon applied: ₹${money(quote.discountPaise)} discount.`:selected?.websiteFeePaise===null?"Fee not configured.":"")),
-error && h("p",{role:"alert",style:{color:"#b91c1c",fontSize:"13px",fontWeight:400}},error),
+error && h("p",{role:"alert",className:"form-error"},h("i",{className:"fa-solid fa-circle-exclamation","aria-hidden":true}),error),
 !done && courseId && h("p",{},h("a",{href:"/student/login?course="+encodeURIComponent(courseId)},"Already registered? Sign in to purchase or resume payment.")),
 !done && h("p",{role:"status",style:{fontSize:"12px",fontWeight:400}},(quote?.totalPaise===0?'Free course: registration includes automatic batch enrolment.':'Payment is verified before account creation and automatic batch enrolment.')),
 done && enrollmentStatus==='ENROLLED' && confirmation && h("p",{role:"status",style:{fontSize:"13px"}},confirmation.emailSent===true?"Account details sent to your registered email.":confirmation.emailSent===false?"Welcome email could not be sent. You can sign in with OTP.":"Your account and enrolment are ready."),
