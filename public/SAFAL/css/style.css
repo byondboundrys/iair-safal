@@ -205,7 +205,7 @@ a {
 
 
 .academic-hero-section {
-    background-image: url("/SAFAL/img/academic-desclipline..png");
+    background-image: url("/SAFAL/img/academic-desclipline..webp");
     background-repeat:no-repeat;
 }
 
@@ -1168,7 +1168,7 @@ section {
 .university-card {
     /* background: linear-gradient(160deg, #0a2550, #18396e); */
     /* background: linear-gradient(160deg, #0a2550, #18396e); */
-    background-image: url("/SAFAL/img/university-bg-img.png");
+    background-image: url("/SAFAL/img/university-bg-img.webp");
     background-position: center;
     width: 100%;
     background-size: cover;
@@ -2164,7 +2164,7 @@ section {
 
 
 .hero-banner {
-    background: url("/SAFAL/img/B-3.png") center center no-repeat;
+    background: url("/SAFAL/img/B-3.webp") center center no-repeat;
     background-size: cover;
     /* ya contain */
     width: 100%;
@@ -2173,7 +2173,7 @@ section {
 
 
 .hero-banner1 {
-    background: url("/SAFAL/img/knowledge-hub-img.png") center center no-repeat;
+    background: url("/SAFAL/img/knowledge-hub-img.webp") center center no-repeat;
     background-size: cover;
     /* ya contain */
     width: 100%;
@@ -30689,7 +30689,7 @@ knowledge hub */
     position: relative;
     padding: 15px 20px;
     /* background: #ffffff; */
-    background-image: url("/SAFAL/img/knowledge-hub-bg.png");
+    background-image: url("/SAFAL/img/knowledge-hub-bg.webp");
     background-repeat: no-repeat;
     background-size: cover;
     overflow: hidden;
@@ -30699,7 +30699,7 @@ knowledge hub */
 .leadership-section {
     padding: 15px 20px;
     /* background: #ffffff; */
-    background-image: url("/SAFAL/img/GOVERNER-COUNCIL-BG.png");
+    background-image: url("/SAFAL/img/GOVERNER-COUNCIL-BG.webp");
     background-repeat: no-repeat;
     background-size: cover;
     overflow: hidden;
@@ -30711,7 +30711,7 @@ knowledge hub */
     position: relative;
     padding: 15px 20px;
     /* background: #ffffff; */
-    /* background-image:url("/SAFAL/img/knowledge-hub-bg.png"); */
+    /* background-image:url("/SAFAL/img/knowledge-hub-bg.webp"); */
     overflow: hidden;
 }
 

@@ -28,7 +28,7 @@ h("a",{"href": "#", "className": "aiiec-btn aiiec-btn-primary enquire-popup-btn"
 h("i",{"className": "bi bi-arrow-right"})))),
 h("div",{"className": "aiiec-hero-right", "style": {"opacity": "0"}} ,
 h("div",{"className": "aiiec-image-wrap"} ,
-h("img",{"src": "/SAFAL/img/ai-ice.png", "alt": "AI Innovation and Experiential Learning Center", "loading": "lazy"}))))))}
+h("img",{"src": "/SAFAL/img/ai-ice.webp", "alt": "AI Innovation and Experiential Learning Center", "loading": "lazy"}))))))}
 {h("section",{"className": "aiiec-about-section"} ,
 h("div",{"className": "aiiec-about-container"} ,
 h("div",{"className": "aiiec-about-heading"} ,

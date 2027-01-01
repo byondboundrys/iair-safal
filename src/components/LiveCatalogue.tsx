@@ -11,12 +11,12 @@ import adjustments from '../styles/LiveCourse.css?inline';
 import { CourseDetailSkeleton } from './Skeletons';
 
 const banners: Record<string,string> = {
- business:'business-management-banner-hero.png', finance:'FINANCE-FINTECH-banner-hero.png',
- commerce:'account-commerce-banner-hero.png', engineering:'Engineering-technology-banner.png',
- agriculture:'Agriculture-banner.png', education:'Education-learning-banner-web.png',
- healthcare:'Healthcare- Medical-Sciences-banner.png', law:'Law-Governance-banner.png',
- journalism:'Media-Communication-banner.png', hospitality:'Hospitality-Tourism-banner.png',
- science:'Scientific-research-banner.png',
+ business:'business-management-banner-hero.webp', finance:'FINANCE-FINTECH-banner-hero.webp',
+ commerce:'account-commerce-banner-hero.webp', engineering:'Engineering-technology-banner.webp',
+ agriculture:'Agriculture-banner.webp', education:'Education-learning-banner-web.webp',
+ healthcare:'Healthcare- Medical-Sciences-banner.webp', law:'Law-Governance-banner.webp',
+ journalism:'Media-Communication-banner.webp', hospitality:'Hospitality-Tourism-banner.webp',
+ science:'Scientific-research-banner.webp',
 };
 const advisorUrl='https://calendar.google.com/appointments/schedules/AcZssZ1MpxhV1lTuLS5khv6ELqMyCs3QrFHy-j-oozYfrmfYwMxmnvHjtB3hSN_FcTZRPWjfpYDHZkyK';
 const icons=['bi-clipboard-check','bi-shield-check','bi-lightbulb','bi-person','bi-person-workspace'];
@@ -108,7 +108,7 @@ function CourseDetails({c}:{c:PublicDetail}){
     <div className="cdp-card cdp-price-card"><div className="cdp-price">{fee}{paid?' + GST':''}</div><p className="cdp-price-note">Program Fee</p><Link className="btn cdp-btn-primary w-100 btn-ripple" to={registration}>Enroll Now</Link><a className="btn cdp-btn-outline w-100 btn-ripple" href={advisorUrl} target="_blank" rel="noopener noreferrer"><Icon name="bi-headset"/> Talk to Advisor</a></div>
     {!!outcomes.length&&<section className="cdp-benefits-section"><div className="cdp-benefits-card"><h2 className="cdp-benefits-title">Course Benefits</h2><ul className="cdp-benefits-list-custom">{outcomes.map((x,i)=><li key={i}><span className="cdp-benefit-check"><Icon name="bi-check"/></span><span>{x}</span></li>)}</ul></div></section>}
     {!!tools.length&&<div className="cdp-card cdp-tools-card" id="tools"><h3 className="cdp-card-heading">Tools You'll Master</h3><div className="cdp-tools-grid">{tools.map(t=><div className="cdp-tool" key={t.id}><div className="cdp-tool-logo">{t.iconUrl?<img src={t.iconUrl} alt="" loading="lazy"/>:<Icon name="bi-tools"/>}</div><span>{t.name}</span></div>)}</div></div>}
-    <div className="cdp-card cdp-cert-card mt-2" id="reviews"><h3 className="cdp-card-heading">Sample Certificate</h3><div className="cdp-cert-frame"><img src="/SAFAL/img/certificate.png" alt="Sample IAIR certificate" loading="lazy"/></div></div>
+    <div className="cdp-card cdp-cert-card mt-2" id="reviews"><h3 className="cdp-card-heading">Sample Certificate</h3><div className="cdp-cert-frame"><img src="/SAFAL/img/certificate.webp" alt="Sample IAIR certificate" loading="lazy"/></div></div>
     <div className="cdp-card cdp-fee-card mt-2"><h3 className="cdp-fee-title">Program Fee</h3><div className="cdp-fee-price">{fee}{paid&&<span> + GST</span>}</div>
      {paid&&<div className="cdp-secure-box"><div className="cdp-secure-heading"><Icon name="bi-shield-check"/><span>Secure Payment</span></div><div className="cdp-payment-logos"><div className="cdp-payment-logo visa">VISA</div><div className="cdp-payment-logo mastercard"><span className="mastercard-circle red"/><span className="mastercard-circle yellow"/></div><div className="cdp-payment-logo rupay">RuPay</div></div><p className="cdp-payment-powered">Powered by secure payment gateway</p></div>}
     </div>

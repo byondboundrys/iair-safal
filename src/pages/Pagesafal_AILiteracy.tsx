@@ -21,7 +21,7 @@ h("i",{"className": "bi bi-calendar3"}),
 "\r\n                            02  Aug, 2026\r\n                        ")))),
 h("div",{"className": "aiiec-hero-right", "style": {"opacity": "0"}} ,
 h("div",{"className": "aiiec-image-wrap"} ,
-h("img",{"src": "/SAFAL/img/ai-ice.png", "alt": "AI Innovation and Experiential Learning Center", "loading": "lazy"}))))))}
+h("img",{"src": "/SAFAL/img/ai-ice.webp", "alt": "AI Innovation and Experiential Learning Center", "loading": "lazy"}))))))}
 {h("section",{"className": "article-page"} ,
 h("main",{"className": "article-container article-main"} ,
 h("div",{"className": "article-layout"} ,

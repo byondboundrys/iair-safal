@@ -568,7 +568,7 @@
          }
 
          .ec-card[data-stream="engineering"] .ec-card-image {
-             background: url("/SAFAL/img/engineering.png") center center/cover no-repeat;
+             background: url("/SAFAL/img/engineering.webp") center center/cover no-repeat;
          }
 
          .ec-card[data-stream="finance"] .ec-card-image {
@@ -581,34 +581,34 @@
 
 
          .ec-card[data-stream="law"] .ec-card-image {
-             background: url("/SAFAL/img/educationlearning.png") center center/cover no-repeat;
+             background: url("/SAFAL/img/educationlearning.webp") center center/cover no-repeat;
          }
 
 
 
          .ec-card[data-stream="education"] .ec-card-image {
-             background: url("/SAFAL/img/Governance-Public-Policy.png") center center/cover no-repeat;
+             background: url("/SAFAL/img/Governance-Public-Policy.webp") center center/cover no-repeat;
          }
 
 
 
          .ec-card[data-stream="design"] .ec-card-image {
-             background: url("/SAFAL/img/media.png") center center/cover no-repeat;
+             background: url("/SAFAL/img/media.webp") center center/cover no-repeat;
          }
 
 
          .ec-card[data-stream="journalism"] .ec-card-image {
-             background: url("/SAFAL/img/media.png") center center/cover no-repeat;
+             background: url("/SAFAL/img/media.webp") center center/cover no-repeat;
          }
 
 
          .ec-card[data-stream="hospitality"] .ec-card-image {
-             background: url("/SAFAL/img/hospitalties.png") center center/cover no-repeat;
+             background: url("/SAFAL/img/hospitalties.webp") center center/cover no-repeat;
          }
 
 
          .ec-card[data-stream="biotech"] .ec-card-image {
-             background: url("/SAFAL/img/AI%20for%20Scientific%20Research.png") center center/cover no-repeat;
+             background: url("/SAFAL/img/AI%20for%20Scientific%20Research.webp") center center/cover no-repeat;
          }
 
     */
@@ -621,7 +621,7 @@
         }
 
         .ec-card[data-stream="finance"] .ec-card-image {
-            background: url("/safal/img/fintech (2).png") center center/cover no-repeat;
+            background: url("/safal/img/fintech (2).webp") center center/cover no-repeat;
         }
 
         .ec-card[data-stream="commerce"] .ec-card-image {
@@ -629,7 +629,7 @@
         }
 
         .ec-card[data-stream="engineering"] .ec-card-image {
-            background: url("/SAFAL/img/engineering.png") center center/cover no-repeat;
+            background: url("/SAFAL/img/engineering.webp") center center/cover no-repeat;
         }
 
         .ec-card[data-stream="agriculture"] .ec-card-image {
@@ -641,23 +641,23 @@
         }
 
         .ec-card[data-stream="education"] .ec-card-image {
-            background: url("/SAFAL/img/educationlearning.png") center center/cover no-repeat;
+            background: url("/SAFAL/img/educationlearning.webp") center center/cover no-repeat;
         }
 
         .ec-card[data-stream="law"] .ec-card-image {
-            background: url("/SAFAL/img/Governance-Public-Policy.png") center center/cover no-repeat;
+            background: url("/SAFAL/img/Governance-Public-Policy.webp") center center/cover no-repeat;
         }
 
         .ec-card[data-stream="journalism"] .ec-card-image {
-            background: url("/SAFAL/img/media.png") center center/cover no-repeat;
+            background: url("/SAFAL/img/media.webp") center center/cover no-repeat;
         }
 
         .ec-card[data-stream="hospitality"] .ec-card-image {
-            background: url("/SAFAL/img/hospitalties.png") center center/cover no-repeat;
+            background: url("/SAFAL/img/hospitalties.webp") center center/cover no-repeat;
         }
 
         .ec-card[data-stream="science"] .ec-card-image {
-            background: url("/SAFAL/img/AI%20for%20Scientific%20Research.png") center center/cover no-repeat;
+            background: url("/SAFAL/img/AI%20for%20Scientific%20Research.webp") center center/cover no-repeat;
         }
 
         .ec-badge[data-stream="foundation"] {

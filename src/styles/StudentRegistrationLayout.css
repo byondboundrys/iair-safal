@@ -228,10 +228,9 @@
     .student-registration .captcha-code { flex-basis: 104px; width: 104px; }
 }
 .student-registration .form-group > p[role="alert"] { margin: 4px 0 0; font-size: 12px; }
-/* Focused form on phones: floating shortcuts would cover the inputs. */
-@media (max-width: 767px) {
-    body:has(.student-registration) .iair-floating-actions { display: none; }
-}
+/* Focused form: the floating Talk to Advisor / Enroll Now shortcuts and the
+   scroll button would cover the inputs, so the registration page hides them. */
+body:has(.student-registration) :is(.iair-floating-actions, #iairBackToTop) { display: none !important; }
 
 /* ===== Field validation ===== */
 .student-registration .field-error {
@@ -292,4 +291,32 @@
     .student-registration .register-action { margin-top: 10px; }
     .student-registration .register-btn { height: 44px; }
     .student-registration .secure-text { margin-top: 8px; }
+}
+
+/* ===== Laptops with short screens (e.g. 1366x768): fit the whole form ===== */
+@media (min-width: 901px) and (max-height: 900px) {
+    .student-registration .registration-right { padding-top: 12px; padding-bottom: 12px; }
+    .student-registration .register-container { padding: 16px 22px 14px; }
+    .student-registration .register-top { margin-bottom: 10px; }
+    .student-registration .register-top h2 { font-size: 24px; margin-bottom: 2px; }
+    .student-registration .register-top p { font-size: 12.5px; }
+    .student-registration .form-row { gap: 10px; }
+    .student-registration .form-group,
+    .student-registration .form-group.full { margin-bottom: 9px; }
+    .student-registration .form-group[style] { margin-top: 0 !important; }
+    .student-registration .form-group > label { margin-bottom: 3px; font-size: 12.5px; }
+    .student-registration .input-box { height: 40px; }
+    .student-registration .otp-wrap .otp-btn { height: 40px; }
+    .student-registration .captcha-code,
+    .student-registration .captcha-refresh { height: 40px; }
+    .student-registration .captcha-refresh { flex-basis: 40px; width: 40px; }
+    .student-registration .coupon-box { flex-wrap: nowrap; margin: 0 0 9px; padding: 6px 10px; }
+    .student-registration .coupon-title { flex: 0 0 auto; white-space: nowrap; }
+    .student-registration .coupon-right { flex: 1 1 auto; }
+    .student-registration .coupon-right input,
+    .student-registration .coupon-right button { height: 34px !important; }
+    .student-registration #regForm > p { margin: 4px 0; font-size: 12px; line-height: 1.4; }
+    .student-registration .register-action { margin-top: 8px; }
+    .student-registration .register-btn { height: 42px; }
+    .student-registration .secure-text { margin-top: 6px; }
 }

@@ -95,3 +95,20 @@ img, video { height: auto; }
   :is(.modal-dialog, .modal-content) { max-height: 95dvh; }
   :is(.modal-body) { overflow-y: auto; }
 }
+
+/* Small laptops (992-1399px): keep logo, menu and buttons on one row. */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .iair-navbar .container-fluid { flex-wrap: nowrap; gap: 12px; padding-inline: 20px !important; }
+  .iair-navbar .navbar-brand { flex: 0 1 auto; min-width: 0; margin-right: 0; }
+  .iair-navbar .navbar-brand img { width: clamp(168px, 17vw, 240px) !important; max-width: 100%; height: auto; }
+  .iair-navbar .navbar-collapse { min-width: 0; }
+  .iair-navbar .nav-links { flex-wrap: nowrap; gap: 0; margin: 0 auto; }
+  .iair-navbar .nav-links .nav-link { white-space: nowrap; font-size: 13px; padding: 8px clamp(5px, .62vw, 10px) !important; }
+  .iair-navbar .nav-actions { flex: 0 0 auto; flex-wrap: nowrap; gap: 8px; margin-top: 0; }
+  .iair-navbar .nav-actions .btn { margin: 0 !important; white-space: nowrap; font-size: 14px; padding: 8px 14px; }
+}
+@media (min-width: 992px) and (max-width: 1149.98px) {
+  .iair-navbar .nav-item-iair { display: none; }
+  .iair-navbar .nav-links .nav-link { font-size: 12.5px; }
+  .iair-navbar .nav-actions .btn { font-size: 13px; padding: 7px 12px; }
+}
